@@ -1,0 +1,2097 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الشامل | منصة المهن والخدمات في الجزائر</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --bg-page: #f1f5f9;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --indigo: #4f46e5;
+      --amber: #d97706;
+      --rose: #e11d48;
+      --sky: #0284c7;
+      --chat-green: #16a34a;
+      --danger: #dc2626;
+      --radius: 16px;
+      --shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', Tahoma, Arial, sans-serif; }
+    body { background: var(--bg-page); color: var(--text-main); min-height: 100vh; overflow-x: hidden; }
+    .hero-wrapper {
+      position: relative;
+      background: linear-gradient(125deg, #0b132b, #1e293b, #2e1065, #1e3a5f, #4c1d3d, #0f172a);
+      background-size: 380% 380%;
+      animation: smoothPalette 22s ease-in-out infinite;
+      color: #fff;
+      overflow: hidden;
+      padding-bottom: 28px;
+      box-shadow: 0 12px 35px rgba(15, 23, 42, 0.32);
+    }
+    @keyframes smoothPalette {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .maqam-backdrop { position: absolute; inset: 0; pointer-events: none; display: flex; justify-content: center; align-items: flex-end; opacity: 0.3; }
+    .maqam-backdrop svg { height: 102%; max-height: 345px; width: auto; filter: drop-shadow(0 0 26px rgba(253, 224, 71, 0.25)); }
+    .top-header { position: relative; z-index: 10; max-width: 1220px; margin: 0 auto; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .header-right { display: flex; align-items: center; gap: 12px; }
+    .hamburger-btn { width: 44px; height: 44px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.24); background: rgba(255, 255, 255, 0.12); backdrop-filter: blur(8px); color: #fff; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; transition: 0.2s; }
+    .hamburger-btn:hover { background: rgba(255, 255, 255, 0.24); transform: scale(1.04); }
+    .hamburger-btn span { width: 20px; height: 2.5px; background: #fff; border-radius: 3px; }
+    .brand-box { display: flex; flex-direction: column; }
+    .brand-title { font-size: 1.6rem; font-weight: 900; line-height: 1.1; background: linear-gradient(to left, #ffffff, #fde68a); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .brand-sub { font-size: 0.72rem; color: rgba(255, 255, 255, 0.8); }
+    .header-left { display: flex; align-items: center; gap: 10px; }
+    .dz-flag { width: 34px; height: 23px; border-radius: 5px; overflow: hidden; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.4); flex-shrink: 0; }
+    .green-chat-btn { position: relative; width: 46px; height: 46px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.9); background: var(--chat-green); color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 20px rgba(22, 163, 74, 0.55); transition: 0.22s; }
+    .green-chat-btn:hover { transform: translateY(-2px) scale(1.06); background: #15803d; }
+    .chat-badge { position: absolute; top: -4px; right: -4px; background: #ef4444; color: #fff; font-size: 0.68rem; font-weight: 800; min-width: 20px; height: 20px; border-radius: 99px; display: flex; align-items: center; justify-content: center; padding: 0 5px; border: 2px solid #0b132b; }
+    .hero-intro { position: relative; z-index: 10; max-width: 1220px; margin: 6px auto 16px; padding: 0 16px; text-align: center; }
+    .hero-intro h1 { font-size: clamp(1.3rem, 3vw, 2.05rem); font-weight: 800; margin-bottom: 6px; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.4); }
+    .hero-intro p { font-size: 0.92rem; color: rgba(241, 245, 249, 0.9); max-width: 680px; margin: 0 auto 14px; }
+    .hero-stats { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .stat-pill { background: rgba(255, 255, 255, 0.11); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.18); padding: 5px 14px; border-radius: 99px; font-size: 0.8rem; font-weight: 700; color: #fde68a; }
+    .horizontal-nav { position: relative; z-index: 10; max-width: 1220px; margin: 0 auto; padding: 0 16px; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .nav-pill { border: 1px solid rgba(255, 255, 255, 0.25); padding: 10px 18px; border-radius: 14px; color: #fff; font-weight: 700; font-size: 0.92rem; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: all 0.22s ease; backdrop-filter: blur(10px); }
+    .nav-pill.nav-search { background: rgba(79, 70, 229, 0.85); }
+    .nav-pill.nav-register { background: rgba(217, 119, 6, 0.88); }
+    .nav-pill.nav-projects { background: rgba(225, 29, 72, 0.84); }
+    .nav-pill.nav-professions { background: rgba(2, 132, 199, 0.86); }
+    .nav-pill:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28); }
+    .nav-pill.active { outline: 2.5px solid #fde68a; box-shadow: 0 0 22px rgba(253, 230, 138, 0.45); transform: translateY(-2px); }
+    .main-container { max-width: 1180px; margin: 24px auto 52px; padding: 0 16px; }
+    .section-panel { display: none; animation: fadeUp 0.25s ease; }
+    .section-panel.active { display: block; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .card { background: var(--card-bg); border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow); padding: 22px; margin-bottom: 20px; }
+    .section-title { font-size: 1.24rem; font-weight: 800; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+    .section-desc { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 18px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { font-size: 0.86rem; font-weight: 700; color: #334155; }
+    .req-star { color: var(--danger); margin-right: 2px; }
+    .opt-tag { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; }
+    input, select, textarea { width: 100%; padding: 11px 13px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #f8fafc; font-size: 0.92rem; color: var(--text-main); transition: 0.2s; outline: none; }
+    input:focus, select:focus, textarea:focus { border-color: var(--indigo); background: #fff; box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12); }
+    .input-error { border-color: var(--danger) !important; background: #fef2f2 !important; box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14) !important; }
+    .alert-box { display: none; padding: 12px 15px; border-radius: 12px; font-size: 0.88rem; font-weight: 700; margin-bottom: 14px; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .alert-box.show { display: flex; }
+    .alert-error { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+    .alert-success { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+    .btn { border: none; border-radius: 12px; padding: 11px 20px; font-weight: 700; font-size: 0.92rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: 0.2s; text-decoration: none; }
+    .btn:hover:not(:disabled) { transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-indigo { background: var(--indigo); color: #fff; }
+    .btn-amber { background: var(--amber); color: #fff; }
+    .btn-rose { background: var(--rose); color: #fff; }
+    .btn-sky { background: var(--sky); color: #fff; }
+    .btn-chat { background: var(--chat-green); color: #fff; }
+    .btn-messenger { background: linear-gradient(135deg, #0084ff, #00c6ff); color: #fff; box-shadow: 0 4px 12px rgba(0, 132, 255, 0.3); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline { background: #fff; color: var(--text-main); border: 1.5px solid #cbd5e1; }
+    .btn-sm { padding: 7px 12px; font-size: 0.8rem; border-radius: 10px; }
+    .results-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .workers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(295px, 1fr)); gap: 16px; }
+    .worker-card { background: #fff; border: 1.5px solid var(--border); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; transition: 0.22s; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05); }
+    .worker-card.clickable { cursor: pointer; }
+    .worker-card:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(15, 23, 42, 0.1); border-color: #818cf8; }
+    .worker-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .worker-avatar { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, #4f46e5, #0284c7); color: #fff; font-weight: 800; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .badges-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .badge { font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 99px; display: inline-flex; align-items: center; gap: 4px; }
+    .badge-prof { background: #eef2ff; color: #4338ca; }
+    .badge-wilaya { background: #fef3c7; color: #b45309; }
+    .badge-avail { background: #dcfce7; color: #15803d; }
+    .badge-busy { background: #fee2e2; color: #b91c1c; }
+    .worker-note { font-size: 0.83rem; color: var(--text-muted); background: #f8fafc; padding: 8px 10px; border-radius: 10px; border: 1px dashed #e2e8f0; margin-top: 10px; }
+    .worker-phone-line { margin-top: 8px; font-size: 0.83rem; font-weight: 700; color: #1e293b; display: flex; align-items: center; gap: 6px; }
+    .worker-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 10px; border-top: 1px solid #f1f5f9; }
+    .worker-actions .btn { flex: 1; min-width: 115px; }
+    .pagination-bar { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 22px; flex-wrap: wrap; }
+    .chat-mode-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; border-bottom: 2px solid #e2e8f0; padding-bottom: 12px; }
+    .chat-tab-btn { padding: 9px 16px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #f8fafc; color: #334155; font-weight: 800; font-size: 0.88rem; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: 0.2s; }
+    .chat-tab-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .chat-layout { display: grid; grid-template-columns: 310px 1fr; gap: 16px; min-height: 540px; }
+    @media (max-width: 840px) { .chat-layout { grid-template-columns: 1fr; } }
+    .groups-sidebar { background: #f8fafc; border: 1px solid var(--border); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .group-item { background: #fff; border: 1.5px solid var(--border); border-radius: 12px; padding: 10px 12px; cursor: pointer; transition: 0.2s; }
+    .group-item:hover { border-color: #86efac; }
+    .group-item.active { border-color: var(--chat-green); background: #f0fdf4; }
+    .chat-window { background: #fff; border: 1px solid var(--border); border-radius: 16px; display: flex; flex-direction: column; overflow: hidden; min-height: 520px; }
+    .chat-header { background: #0f172a; color: #fff; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .chat-messages { flex: 1; padding: 16px; background: #eef2f6; overflow-y: auto; max-height: 390px; display: flex; flex-direction: column; gap: 10px; }
+    .msg-bubble { max-width: 80%; padding: 10px 13px; border-radius: 14px; background: #fff; border: 1px solid #e2e8f0; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04); align-self: flex-start; }
+    .msg-bubble.me { align-self: flex-end; background: #dcfce7; border-color: #bbf7d0; }
+    .msg-sender { font-size: 0.74rem; font-weight: 800; color: var(--indigo); margin-bottom: 4px; display: flex; justify-content: space-between; gap: 12px; }
+    .msg-bubble img { max-width: 240px; max-height: 220px; border-radius: 10px; margin-top: 6px; cursor: pointer; display: block; }
+    .msg-bubble video { max-width: 260px; border-radius: 10px; margin-top: 6px; display: block; }
+    .msg-bubble audio { margin-top: 6px; max-width: 250px; height: 36px; }
+    .chat-composer { padding: 12px; background: #fff; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .chat-composer input[type="text"] { flex: 1; min-width: 170px; }
+    .media-btn { width: 40px; height: 40px; border-radius: 10px; border: 1px solid #cbd5e1; background: #f8fafc; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-size: 1.1rem; transition: 0.2s; }
+    .media-btn:hover { background: #e2e8f0; }
+    .media-btn.recording { background: #fee2e2; border-color: #ef4444; color: #dc2626; animation: pulse 1s infinite; }
+    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+    .drawer-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(3px); z-index: 90; display: none; }
+    .drawer-overlay.open { display: block; }
+    .side-drawer { position: fixed; top: 0; right: -340px; width: 325px; max-width: 90vw; height: 100vh; background: #0f172a; color: #fff; z-index: 100; transition: right 0.28s ease; display: flex; flex-direction: column; justify-content: space-between; overflow-y: auto; box-shadow: -10px 0 35px rgba(0, 0, 0, 0.4); }
+    .side-drawer.open { right: 0; }
+    .drawer-top { padding: 18px; }
+    .drawer-header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); margin-bottom: 14px; }
+    .drawer-link { width: 100%; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.08); color: #e2e8f0; padding: 11px 14px; border-radius: 12px; margin-bottom: 8px; text-align: right; cursor: pointer; font-weight: 700; font-size: 0.88rem; display: flex; align-items: center; justify-content: space-between; transition: 0.2s; }
+    .drawer-link:hover { background: rgba(255, 255, 255, 0.15); color: #fff; }
+    .admin-drawer-section { background: rgba(2, 6, 23, 0.82); border-top: 2px solid #f59e0b; padding: 16px 18px 22px; }
+    .admin-title { font-size: 0.88rem; font-weight: 800; color: #fbbf24; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .supabase-pill { font-size: 0.7rem; padding: 3px 8px; border-radius: 99px; background: rgba(245, 158, 11, 0.2); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.4); }
+    .supabase-pill.connected { background: rgba(34, 197, 94, 0.2); color: #86efac; border-color: rgba(34, 197, 94, 0.45); }
+    .supabase-pill.error { background: rgba(239, 68, 68, 0.22); color: #fca5a5; border-color: rgba(239, 68, 68, 0.45); }
+    .admin-hidden-box { margin-top: 10px; background: rgba(255, 255, 255, 0.04); border: 1px dashed rgba(251, 191, 36, 0.4); border-radius: 12px; padding: 10px; }
+    .admin-hidden-label { font-size: 0.71rem; color: #94a3b8; margin-bottom: 8px; display: block; }
+    .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.8rem; color: #cbd5e1; padding: 6px 0; }
+    .switch { position: relative; display: inline-block; width: 40px; height: 22px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; cursor: pointer; inset: 0; background: #475569; border-radius: 99px; transition: 0.2s; }
+    .slider:before { content: ""; position: absolute; height: 16px; width: 16px; left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.2s; }
+    .switch input:checked + .slider { background: #f59e0b; }
+    .switch input:checked + .slider:before { transform: translateX(18px); }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.68); backdrop-filter: blur(4px); z-index: 120; display: none; align-items: center; justify-content: center; padding: 16px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-box { background: #fff; border-radius: 18px; width: 100%; max-width: 700px; max-height: 90vh; overflow-y: auto; padding: 22px; box-shadow: 0 24px 50px rgba(0, 0, 0, 0.3); }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .worker-detail-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .detail-row { display: flex; justify-content: space-between; gap: 10px; font-size: 0.92rem; border-bottom: 1px dashed #e2e8f0; padding-bottom: 8px; }
+    .detail-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: right; }
+    th { background: #f8fafc; font-weight: 800; color: #334155; }
+    .toast-msg { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px); background: #0f172a; color: #fff; padding: 10px 20px; border-radius: 99px; font-size: 0.88rem; font-weight: 700; z-index: 200; opacity: 0; pointer-events: none; transition: 0.25s; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25); }
+    .toast-msg.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .monetization-banner { display: none; background: linear-gradient(90deg, #fffbeb, #fef3c7); border: 1px dashed #f59e0b; border-radius: 14px; padding: 12px 16px; margin-bottom: 16px; font-size: 0.88rem; font-weight: 700; color: #92400e; align-items: center; justify-content: space-between; gap: 10px; }
+    .monetization-banner.enabled { display: flex; }
+    .prof-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+    .prof-tile { background: #f8fafc; border: 1px solid var(--border); border-radius: 14px; padding: 14px; text-align: center; cursor: pointer; transition: 0.2s; font-weight: 700; }
+    .prof-tile:hover { background: #eef2ff; border-color: var(--indigo); transform: translateY(-2px); }
+    .sql-preview { background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 12px; font-family: monospace; font-size: 0.74rem; max-height: 180px; overflow: auto; direction: ltr; text-align: left; margin-top: 10px; white-space: pre; }
+  </style>
+</head>
+<body>
+  <header class="hero-wrapper">
+    <div class="maqam-backdrop" aria-hidden="true">
+      <svg viewBox="0 0 420 330" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M40 304 L380 304 L402 325 L18 325 Z" fill="url(#goldBase)" opacity="0.65"/>
+        <rect x="95" y="286" width="230" height="18" rx="4" fill="url(#goldBase)" opacity="0.88"/>
+        <path d="M188 286 L193 224 L227 224 L232 286 Z" fill="url(#goldBase)"/>
+        <circle cx="210" cy="212" r="11" fill="#FEF08A"/>
+        <path d="M98 286 C110 190, 142 112, 195 46 L205 46 C178 118, 156 196, 138 286 Z" fill="url(#palmSide)"/>
+        <path d="M322 286 C310 190, 278 112, 225 46 L215 46 C242 118, 264 196, 282 286 Z" fill="url(#palmSide)"/>
+        <path d="M197 286 C198 192, 201 110, 205 38 L215 38 C219 110, 222 192, 223 286 Z" fill="url(#palmCenter)"/>
+        <path d="M190 46 L230 46 L221 16 L199 16 Z" fill="#FDE68A"/>
+        <rect x="206" y="4" width="8" height="14" rx="2" fill="#FEF9C3"/>
+        <defs>
+          <linearGradient id="palmSide" x1="210" y1="30" x2="210" y2="300" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FEF3C7"/>
+            <stop offset="55%" stop-color="#F59E0B"/>
+            <stop offset="100%" stop-color="#78350F"/>
+          </linearGradient>
+          <linearGradient id="palmCenter" x1="210" y1="30" x2="210" y2="290" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="60%" stop-color="#FDE68A"/>
+            <stop offset="100%" stop-color="#B45309"/>
+          </linearGradient>
+          <linearGradient id="goldBase" x1="100" y1="215" x2="320" y2="320" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FDE68A"/>
+            <stop offset="100%" stop-color="#D97706"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+    <div class="top-header">
+      <div class="header-right">
+        <button class="hamburger-btn" id="openDrawerBtn" title="القائمة وتحكم المدير" aria-label="القائمة">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="brand-box">
+          <span class="brand-title">الشامل</span>
+          <span class="brand-sub">دليل المهن والورشات • 58 ولاية</span>
+        </div>
+      </div>
+      <div class="header-left">
+        <div class="dz-flag" title="الجزائر">
+          <svg viewBox="0 0 36 24" width="100%" height="100%">
+            <rect x="0" y="0" width="18" height="24" fill="#006233"/>
+            <rect x="18" y="0" width="18" height="24" fill="#ffffff"/>
+            <path d="M20.5 7.2 A5.5 5.5 0 1 0 20.5 16.8 A4.4 4.4 0 1 1 20.5 7.2 Z" fill="#d21034"/>
+            <polygon points="21.5,10 22.3,11.8 24.2,11.9 22.7,13.1 23.2,15 21.5,13.9 19.8,15 20.3,13.1 18.8,11.9 20.7,11.8" fill="#d21034"/>
+          </svg>
+        </div>
+        <button class="green-chat-btn" id="openChatTopBtn" title="المراسلة المباشرة والمجموعات الخاصة">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span class="chat-badge" id="groupsCountBadge">0</span>
+        </button>
+      </div>
+    </div>
+    <div class="hero-intro">
+      <h1>منصة الشامل للحرفيين وأصحاب المشاريع في الجزائر</h1>
+      <p>ابحث عن أفضل الحرفيين والأطباء والمهندسين في ولايتك، تواصل معهم مباشرة بالرسائل والفيديو والفوكال والصور، أو أنشئ مجموعة عمل خاصة حتى 10 أعضاء.</p>
+      <div class="hero-stats">
+        <span class="stat-pill" id="statWorkers">👷 المسجلون: 0</span>
+        <span class="stat-pill">📍 التغطية: 58 ولاية</span>
+        <span class="stat-pill" id="statGroups">💬 المحادثات الخاصة: 0</span>
+        <span class="stat-pill" id="heroDbBadge">🔌 جاري الفحص...</span>
+      </div>
+    </div>
+    <nav class="horizontal-nav" aria-label="التنقل الرئيسي">
+      <button class="nav-pill nav-search active" data-target="searchSection">🔍 البحث عن مهني</button>
+      <button class="nav-pill nav-register" data-target="registerSection">🛠️ تسجيل مهني / عامل</button>
+      <button class="nav-pill nav-projects" data-target="projectsSection">🏗️ الشوانط والورشات</button>
+      <button class="nav-pill nav-professions" data-target="professionsSection">📋 دليل المهن</button>
+    </nav>
+  </header>
+
+  <main class="main-container">
+    <div id="publicAdsBanner" class="monetization-banner">
+      <span>📢 مساحة إعلانية مفعّلة من لوحة المدير — أعلن عن ورشتك أو خدماتك هنا.</span>
+      <button class="btn btn-amber btn-sm" onclick="showToast('مساحة إعلانية جاهزة')">عرض التفاصيل</button>
+    </div>
+    <div id="publicPayBanner" class="monetization-banner">
+      <span>💳 الدفع بالبطاقة (الذهبية / CIB) والاشتراكات مفعّلة حالياً من المدير.</span>
+      <button class="btn btn-indigo btn-sm" onclick="showToast('بوابة الاشتراك والدفع مفعّلة')">اشتراك الآن</button>
+    </div>
+
+    <!-- 1. قسم البحث -->
+    <section id="searchSection" class="section-panel active">
+      <div class="card">
+        <h2 class="section-title">🔍 البحث عن عامل أو حرفي أو مختص</h2>
+        <p class="section-desc">اختر الولاية ونوع المهنة (إجباري)، ثم اضغط على أي شخص لتظهر بياناته وأيقونة التواصل المباشر معه.</p>
+        <div id="searchAlert" class="alert-box alert-error"></div>
+        <form id="searchForm" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="searchWilaya">الولاية <span class="req-star">*</span></label>
+              <select id="searchWilaya">
+                <option value="">-- اختر الولاية (إجباري) --</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="searchProfession">نوع المهنة <span class="req-star">*</span></label>
+              <select id="searchProfession">
+                <option value="">-- اختر المهنة (إجباري) --</option>
+                <option value="ALL">✨ جميع المهن</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="searchAvailability">حالة التوفر <span class="opt-tag">(اختياري)</span></label>
+              <select id="searchAvailability">
+                <option value="ALL">الكل (متاح ومشغول)</option>
+                <option value="available">متاح الآن فقط</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="submit" class="btn btn-indigo" id="searchSubmitBtn">🔍 بحث فوري</button>
+            <button type="button" class="btn btn-outline" id="resetSearchBtn">إعادة ضبط</button>
+          </div>
+        </form>
+      </div>
+      <div class="card" id="resultsCard">
+        <div class="results-header">
+          <div>
+            <h3 style="font-size: 1.05rem; font-weight: 800;">نتائج البحث</h3>
+            <span id="resultsMeta" style="font-size: 0.84rem; color: var(--text-muted);">اختر الولاية والمهنة واضغط "بحث فوري"</span>
+          </div>
+          <span class="badge badge-prof" id="batchIndicator" style="display:none;"></span>
+        </div>
+        <div id="workersResultsGrid" class="workers-grid"></div>
+        <div class="pagination-bar" id="paginationBar" style="display: none;">
+          <button class="btn btn-outline" id="prevBatchBtn" style="display:none;">⬅️ العشرة السابقة</button>
+          <button class="btn btn-indigo" id="nextBatchBtn">المزيد (عرض الـ 10 التالية) ➡️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. قسم التسجيل -->
+    <section id="registerSection" class="section-panel">
+      <div class="card">
+        <h2 class="section-title">🛠️ تسجيل عامل أو حرفي أو صاحب مهنة</h2>
+        <p class="section-desc">الولاية والمهنة إجباريان، والاسم ورقم الهاتف اختياريان. تحصل فوراً على رمز سري خاص بك لاستقبال رسائل الزبائن.</p>
+        <div id="registerAlert" class="alert-box"></div>
+        <form id="registerForm" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="regWilaya">الولاية <span class="req-star">*</span></label>
+              <select id="regWilaya">
+                <option value="">-- اختر ولايتك (إجباري) --</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="regProfession">المهنة <span class="req-star">*</span></label>
+              <select id="regProfession">
+                <option value="">-- اختر مهنتك (إجباري) --</option>
+              </select>
+            </div>
+            <div class="form-group" id="customProfWrap" style="display:none;">
+              <label for="regCustomProf">اكتب المهنة المخصصة <span class="req-star">*</span></label>
+              <input type="text" id="regCustomProf" placeholder="مثلاً: مركّب ألواح شمسية" />
+            </div>
+            <div class="form-group">
+              <label for="regName">الاسم أو اللقب <span class="opt-tag">(اختياري)</span></label>
+              <input type="text" id="regName" placeholder="مثلاً: محمد أمين" />
+            </div>
+            <div class="form-group">
+              <label for="regPhone">رقم الهاتف <span class="opt-tag">(اختياري)</span></label>
+              <input type="tel" id="regPhone" placeholder="05XX XX XX XX أو 06/07" dir="ltr" style="text-align:right;" />
+            </div>
+            <div class="form-group">
+              <label for="regCommune">البلدية / الحي <span class="opt-tag">(اختياري)</span></label>
+              <input type="text" id="regCommune" placeholder="مثلاً: باب الزوار" />
+            </div>
+            <div class="form-group">
+              <label for="regStatus">حالة التوفر <span class="opt-tag">(اختياري)</span></label>
+              <select id="regStatus">
+                <option value="available">🟢 متاح للعمل الآن</option>
+                <option value="busy">🔴 مشغول حالياً في ورشة</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group" style="margin-top: 14px;">
+            <label for="regNote">نبذة مختصرة عن الخبرة <span class="opt-tag">(اختياري)</span></label>
+            <textarea id="regNote" rows="2" placeholder="مثلاً: خبرة 8 سنوات في الكهرباء والصيانة..."></textarea>
+          </div>
+          <div style="margin-top: 16px;">
+            <button type="submit" class="btn btn-amber" id="regSubmitBtn">✅ حفظ ونشر في الشامل</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 3. قسم الشوانط والورشات -->
+    <section id="projectsSection" class="section-panel">
+      <div class="card">
+        <h2 class="section-title">🏗️ عروض الشوانط والورشات</h2>
+        <p class="section-desc">انشر طلب عمال لورشتك مباشرة أو تواصل مع أصحاب المشاريع الجارية.</p>
+        <div id="projectAlert" class="alert-box"></div>
+        <form id="projectForm" class="form-grid" style="margin-bottom: 18px;" novalidate>
+          <div class="form-group">
+            <label for="projTitle">عنوان الورشة / المطلوب <span class="req-star">*</span></label>
+            <input type="text" id="projTitle" placeholder="مثلاً: مطلوب بناء ومساعدين لورشة سكنية" />
+          </div>
+          <div class="form-group">
+            <label for="projWilaya">الولاية <span class="req-star">*</span></label>
+            <select id="projWilaya">
+              <option value="">-- اختر الولاية --</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="projPhone">هاتف المسؤول <span class="opt-tag">(اختياري)</span></label>
+            <input type="tel" id="projPhone" placeholder="06XX XX XX XX" />
+          </div>
+          <div class="form-group" style="justify-content: flex-end;">
+            <button type="submit" class="btn btn-rose">📌 نشر طلب الورشة</button>
+          </div>
+        </form>
+        <div id="projectsGrid" class="workers-grid"></div>
+      </div>
+    </section>
+
+    <!-- 4. دليل المهن -->
+    <section id="professionsSection" class="section-panel">
+      <div class="card">
+        <h2 class="section-title">📋 دليل المهن المتعددة</h2>
+        <p class="section-desc">اضغط على أي مهنة للانتقال مباشرة إلى البحث عنها.</p>
+        <div id="professionsDirectory" class="prof-grid"></div>
+      </div>
+    </section>
+
+    <!-- 5. قسم المراسلة (النوعان: المباشرة 1-1 والجماعية 2-10) -->
+    <section id="chatSection" class="section-panel">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <div>
+            <h2 class="section-title">💬 مركز المراسلات الخاصة</h2>
+            <p class="section-desc" style="margin-bottom:0;">نوعان من المحادثات المحمية: محادثة مباشرة (زبون ↔ مهني) أو مجموعة خاصة (من 2 إلى 10 أشخاص).</p>
+          </div>
+          <span id="adminDirectBadge" class="badge badge-avail" style="display:none;">🛡️ دخول المدير المباشر مفعّل</span>
+        </div>
+
+        <div class="chat-mode-tabs">
+          <button type="button" class="chat-tab-btn active" id="tabDirectChatsBtn" onclick="switchChatTab('direct')">
+            💬 المحادثات المباشرة (زبون ↔ مهني)
+          </button>
+          <button type="button" class="chat-tab-btn" id="tabGroupChatsBtn" onclick="switchChatTab('group')">
+            👥 المجموعات الخاصة (2 إلى 10 أعضاء)
+          </button>
+        </div>
+
+        <div id="directTabActions" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+          <button class="btn btn-indigo btn-sm" id="workerPinLoginBtn">🔑 دخول صاحب المهنة (لرؤية رسائل الزبائن)</button>
+          <button class="btn btn-outline btn-sm" onclick="switchSection('searchSection')">🔍 ابحث عن مهني لمراسلته</button>
+        </div>
+        <div id="groupTabActions" style="display:none; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+          <button class="btn btn-chat btn-sm" id="openNewGroupModalBtn">➕ إنشاء مجموعة (2-10 أعضاء)</button>
+          <button class="btn btn-outline btn-sm" id="joinByCodeBtn">🔑 دخول عضو بكود المجموعة</button>
+        </div>
+
+        <div class="chat-layout">
+          <div class="groups-sidebar">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong id="sidebarTitle" style="font-size:0.9rem; color:#334155;">محادثاتك المباشرة</strong>
+              <span id="visibleGroupsCount" style="font-size:0.75rem; color:#64748b;"></span>
+            </div>
+            <div id="groupsList" style="display:flex; flex-direction:column; gap:8px;"></div>
+          </div>
+          <div class="chat-window">
+            <div class="chat-header">
+              <div>
+                <div id="activeGroupName" style="font-weight:800; font-size:1rem;">اختر محادثة للبدء</div>
+                <div id="activeGroupMembers" style="font-size:0.76rem; color:#cbd5e1;"></div>
+              </div>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <button class="btn btn-outline btn-sm" id="manageMembersBtn" style="display:none; padding:4px 10px;">👥 الأعضاء</button>
+                <span class="badge badge-avail" id="activeChatTypeBadge">🔒 خاصة</span>
+              </div>
+            </div>
+            <div class="chat-messages" id="chatMessagesBox">
+              <div style="margin:auto; text-align:center; color:#64748b; max-width:380px;">
+                المحادثات محمية عن العامة. يمكنك اختيار محادثة من القائمة أو البحث عن صاحب مهنة والضغط عليه للتواصل المباشر.
+              </div>
+            </div>
+            <div class="chat-composer" id="chatComposerBar" style="display:none;">
+              <input type="text" id="chatTextInput" placeholder="اكتب رسالتك..." />
+              <button type="button" class="media-btn" id="voiceRecordBtn" title="تسجيل صوتي (فوكال)">🎙️</button>
+              <label class="media-btn" title="إرسال صورة">
+                🖼️
+                <input type="file" id="imageUploadInput" accept="image/*" hidden />
+              </label>
+              <label class="media-btn" title="إرسال فيديو">
+                🎥
+                <input type="file" id="videoUploadInput" accept="video/*" hidden />
+              </label>
+              <button type="button" class="btn btn-chat" id="sendTextMsgBtn">إرسال</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- القائمة الجانبية وتحكم المدير -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <aside class="side-drawer" id="sideDrawer">
+    <div class="drawer-top">
+      <div class="drawer-header">
+        <strong style="font-size:1.1rem; color:#fde68a;">القائمة الرئيسية</strong>
+        <button class="btn btn-sm" style="background:rgba(255,255,255,0.12); color:#fff;" id="closeDrawerBtn">✕</button>
+      </div>
+      <button class="drawer-link" onclick="switchSection('searchSection'); closeDrawer();">🔍 البحث عن مهني <span>←</span></button>
+      <button class="drawer-link" onclick="switchSection('registerSection'); closeDrawer();">🛠️ تسجيل مهني / عامل <span>←</span></button>
+      <button class="drawer-link" onclick="switchSection('projectsSection'); closeDrawer();">🏗️ الشوانط والورشات <span>←</span></button>
+      <button class="drawer-link" onclick="switchSection('professionsSection'); closeDrawer();">📋 دليل المهن <span>←</span></button>
+      <button class="drawer-link" onclick="switchSection('chatSection'); closeDrawer();">💬 المراسلات الخاصة <span>←</span></button>
+    </div>
+    <div class="admin-drawer-section">
+      <div class="admin-title">
+        <span>🛡️ تحكم المدير</span>
+        <span class="supabase-pill" id="supabaseStatusPill">جاري الفحص</span>
+      </div>
+      <button class="drawer-link" id="toggleAdminModeBtn">
+        <span id="adminModeLabel">🔓 تفعيل دخول المدير المباشر</span>
+        <span id="adminModeState">إيقاف</span>
+      </button>
+      <button class="drawer-link" id="adminWorkersBtn">👥 إدارة المسجلين (<span id="adminWorkersCount">0</span>)</button>
+      <button class="drawer-link" id="adminGroupsBtn">💬 إدارة المحادثات والمجموعات (<span id="adminGroupsCount">0</span>)</button>
+      <button class="drawer-link" id="adminProjectsBtn">🏗️ إدارة الورشات (<span id="adminProjectsCount">0</span>)</button>
+      <button class="drawer-link" id="adminSupabaseBtn">🔌 ربط وحالة Supabase</button>
+      <div class="admin-hidden-box">
+        <span class="admin-hidden-label">خيارات المدير المستقبلية (مخفية ومعطلة عن العامة حالياً):</span>
+        <div class="toggle-row">
+          <span>📢 الكسب من الإعلانات</span>
+          <label class="switch">
+            <input type="checkbox" id="toggleAdsAdmin" />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="toggle-row">
+          <span>💳 طلب الدفع ببطاقة / اشتراك</span>
+          <label class="switch">
+            <input type="checkbox" id="togglePayAdmin" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- النوافذ المنبثقة -->
+  <div class="modal-backdrop" id="workerDetailsModal">
+    <div class="modal-box" style="max-width:520px;">
+      <div class="modal-head">
+        <h3>👤 بطاقة المهني / صاحب الخدمة</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('workerDetailsModal')">✕</button>
+      </div>
+      <div id="workerDetailsBody"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="directChatModal">
+    <div class="modal-box" style="max-width:650px; padding:0; overflow:hidden;">
+      <div class="chat-header" style="background:linear-gradient(135deg, #0f172a, #1e3a8a);">
+        <div>
+          <div id="directModalTitle" style="font-weight:800; font-size:1.05rem;">محادثة مباشرة</div>
+          <div id="directModalSub" style="font-size:0.78rem; color:#cbd5e1;"></div>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="badge badge-avail">💬 1 مع 1 خاصة</span>
+          <button class="btn btn-sm" style="background:rgba(255,255,255,0.16); color:#fff;" onclick="closeModal('directChatModal')">✕ إغلاق</button>
+        </div>
+      </div>
+      <div class="chat-messages" id="directChatMessagesBox" style="height:360px; max-height:52vh;"></div>
+      <div class="chat-composer">
+        <input type="text" id="directTextInput" placeholder="اكتب رسالتك لصاحب المهنة..." />
+        <button type="button" class="media-btn" id="directVoiceBtn" title="تسجيل صوتي (فوكال)">🎙️</button>
+        <label class="media-btn" title="إرسال صورة">
+          🖼️
+          <input type="file" id="directImageInput" accept="image/*" hidden />
+        </label>
+        <label class="media-btn" title="إرسال فيديو">
+          🎥
+          <input type="file" id="directVideoInput" accept="video/*" hidden />
+        </label>
+        <button type="button" class="btn btn-messenger" id="directSendBtn">إرسال</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="workerLoginModal">
+    <div class="modal-box" style="max-width:440px;">
+      <div class="modal-head">
+        <h3>🔑 دخول صاحب المهنة لصندوق رسائله</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('workerLoginModal')">✕</button>
+      </div>
+      <p style="font-size:0.84rem; color:#64748b; margin-bottom:12px;">أدخل الرمز السري الذي حصلت عليه عند التسجيل (مثل <code>PRO-1234</code>) لفتح جميع محادثات الزبائن معك.</p>
+      <div class="form-group" style="margin-bottom:14px;">
+        <label>رمز صاحب المهنة</label>
+        <input type="text" id="workerPinInput" placeholder="PRO-XXXX" dir="ltr" />
+      </div>
+      <button class="btn btn-indigo" id="workerPinSubmitBtn">فتح رسائل الزبائن</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="newGroupModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>➕ إنشاء مجموعة خاصة (2 إلى 10 أعضاء)</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('newGroupModal')">✕</button>
+      </div>
+      <div id="groupFormAlert" class="alert-box alert-error"></div>
+      <div class="form-group" style="margin-bottom:12px;">
+        <label>اسم المجموعة <span class="req-star">*</span></label>
+        <input type="text" id="newGroupName" placeholder="مثلاً: فريق كهرباء وبناء الجزائر" />
+      </div>
+      <div class="form-group" style="margin-bottom:12px;">
+        <label>أعضاء المجموعة (من 2 إلى 10 أشخاص) <span class="req-star">*</span></label>
+        <input type="text" id="newGroupMembers" placeholder="اكتب الأسماء مفصولة بفاصلة: أنت، كريم، يوسف" />
+        <small style="color:var(--text-muted);">الحد الأدنى 2 والحد الأقصى 10 أعضاء. يُولَّد كود خاص للمجموعة لمشاركته مع الأعضاء.</small>
+      </div>
+      <button class="btn btn-chat" id="createGroupSubmitBtn">إنشاء المجموعة الخاصة</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="manageMembersModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>👥 أعضاء المجموعة (الحد الأقصى 10)</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('manageMembersModal')">✕</button>
+      </div>
+      <div id="membersModalInfo" style="margin-bottom:12px; font-size:0.86rem;"></div>
+      <div style="display:flex; gap:8px; margin-bottom:14px;">
+        <input type="text" id="addMemberInput" placeholder="اسم العضو الجديد..." />
+        <button class="btn btn-chat btn-sm" id="addMemberSubmitBtn">إضافة</button>
+      </div>
+      <div id="membersModalList" style="display:flex; flex-direction:column; gap:8px;"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="joinCodeModal">
+    <div class="modal-box" style="max-width:440px;">
+      <div class="modal-head">
+        <h3>🔑 الانضمام إلى مجموعة خاصة</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('joinCodeModal')">✕</button>
+      </div>
+      <div class="form-group" style="margin-bottom:12px;">
+        <label>كود المجموعة الخاص</label>
+        <input type="text" id="joinGroupCodeInput" placeholder="مثلاً: SH-1024" dir="ltr" />
+      </div>
+      <div class="form-group" style="margin-bottom:14px;">
+        <label>اسمك داخل المجموعة</label>
+        <input type="text" id="joinMemberNameInput" placeholder="مثلاً: كريم" />
+      </div>
+      <button class="btn btn-chat" id="joinCodeSubmitBtn">دخول للمجموعة</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="adminWorkersModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>👥 إدارة المسجلين</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('adminWorkersModal')">✕</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>الاسم</th><th>الولاية</th><th>المهنة</th><th>الهاتف</th><th>رمز الدخول</th><th>إجراء</th></tr></thead>
+          <tbody id="adminWorkersTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="adminGroupsModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>💬 إدارة المحادثات والمجموعات</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('adminGroupsModal')">✕</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>الاسم</th><th>النوع</th><th>الكود</th><th>الأعضاء</th><th>إجراء</th></tr></thead>
+          <tbody id="adminGroupsTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="adminProjectsModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>🏗️ إدارة الشوانط والورشات</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('adminProjectsModal')">✕</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>الورشة</th><th>الولاية</th><th>الهاتف</th><th>إجراء</th></tr></thead>
+          <tbody id="adminProjectsTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="supabaseModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>🔌 الربط الفعلي والمباشر مع Supabase</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('supabaseModal')">✕</button>
+      </div>
+      <div id="sbLiveStatusBox" class="alert-box show" style="margin-bottom:12px;"></div>
+      <div class="form-group" style="margin-bottom:10px;">
+        <label>Supabase Project URL</label>
+        <input type="url" id="sbUrlInput" placeholder="https://xxxx.supabase.co" dir="ltr" />
+      </div>
+      <div class="form-group" style="margin-bottom:12px;">
+        <label>Supabase Anon Public Key</label>
+        <input type="text" id="sbKeyInput" placeholder="eyJhbGciOi..." dir="ltr" />
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+        <button class="btn btn-indigo btn-sm" id="saveSupabaseBtn">حفظ والاتصال المباشر</button>
+        <button class="btn btn-amber btn-sm" id="seedSupabaseBtn">📤 رفع بيانات أولية لـ Supabase</button>
+        <button class="btn btn-outline btn-sm" id="copySqlSchemaBtn">📋 نسخ كود SQL الكامل</button>
+      </div>
+      <div class="sql-preview" id="sqlPreviewBox"></div>
+    </div>
+  </div>
+
+  <div class="toast-msg" id="toastMsg"></div>
+
+  <script>
+    const DEFAULT_SUPABASE_URL = "https://ymeilnfottgibznyrovj.supabase.co";
+    const DEFAULT_SUPABASE_ANON_KEY = "Sb_publishable_iNChFmLvO0EmWfcVNLEs6w_Qvuf3ZlK";
+
+    const SQL_SETUP_SCRIPT = `create table if not exists public.workers (
+  id bigint generated by default as identity primary key,
+  wilaya text not null,
+  profession text not null,
+  name text default '',
+  phone text default '',
+  commune text default '',
+  status text default 'available',
+  note text default '',
+  access_pin text default '',
+  created_at timestamptz default now()
+);
+create table if not exists public.groups (
+  id text primary key,
+  name text not null,
+  access_code text not null,
+  chat_type text default 'group',
+  worker_id bigint,
+  customer_token text default '',
+  members jsonb not null default '[]'::jsonb,
+  created_at timestamptz default now()
+);
+alter table public.workers add column if not exists access_pin text default '';
+alter table public.groups add column if not exists chat_type text default 'group';
+alter table public.groups add column if not exists worker_id bigint;
+alter table public.groups add column if not exists customer_token text default '';
+create table if not exists public.group_messages (
+  id bigint generated by default as identity primary key,
+  group_id text not null references public.groups(id) on delete cascade,
+  sender_name text not null,
+  sender_role text default 'member',
+  msg_type text not null default 'text',
+  text_content text default '',
+  media_url text default '',
+  created_at timestamptz default now()
+);
+create table if not exists public.projects (
+  id bigint generated by default as identity primary key,
+  title text not null,
+  wilaya text not null,
+  phone text default '',
+  created_at timestamptz default now()
+);
+create table if not exists public.app_settings (
+  id text primary key,
+  ads_enabled boolean default false,
+  pay_enabled boolean default false,
+  updated_at timestamptz default now()
+);
+insert into public.app_settings (id, ads_enabled, pay_enabled) values ('global', false, false) on conflict (id) do nothing;
+alter table public.workers enable row level security;
+alter table public.groups enable row level security;
+alter table public.group_messages enable row level security;
+alter table public.projects enable row level security;
+alter table public.app_settings enable row level security;
+drop policy if exists "Allow all workers" on public.workers;
+drop policy if exists "Allow all groups" on public.groups;
+drop policy if exists "Allow all messages" on public.group_messages;
+drop policy if exists "Allow all projects" on public.projects;
+drop policy if exists "Allow all settings" on public.app_settings;
+create policy "workers_select_public" on public.workers for select using (true);
+create policy "workers_insert_validated" on public.workers for insert with check (length(trim(coalesce(wilaya, ''))) > 0 and length(trim(coalesce(profession, ''))) > 0);
+create policy "workers_update_auth" on public.workers for update using (auth.role() = 'authenticated') with check (auth.role() = 'authenticated');
+create policy "workers_delete_auth" on public.workers for delete using (auth.role() = 'authenticated');
+create policy "groups_select_public" on public.groups for select using (true);
+create policy "groups_insert_validated" on public.groups for insert with check (length(trim(coalesce(id, ''))) > 0 and length(trim(coalesce(name, ''))) > 0 and length(trim(coalesce(access_code, ''))) > 0);
+create policy "groups_update_auth" on public.groups for update using (auth.role() = 'authenticated') with check (auth.role() = 'authenticated');
+create policy "groups_delete_auth" on public.groups for delete using (auth.role() = 'authenticated');
+create policy "messages_select_public" on public.group_messages for select using (true);
+create policy "messages_insert_validated" on public.group_messages for insert with check (length(trim(coalesce(group_id, ''))) > 0 and length(trim(coalesce(sender_name, ''))) > 0);
+create policy "messages_update_auth" on public.group_messages for update using (auth.role() = 'authenticated') with check (auth.role() = 'authenticated');
+create policy "messages_delete_auth" on public.group_messages for delete using (auth.role() = 'authenticated');
+create policy "projects_select_public" on public.projects for select using (true);
+create policy "projects_insert_validated" on public.projects for insert with check (length(trim(coalesce(title, ''))) > 0 and length(trim(coalesce(wilaya, ''))) > 0);
+create policy "projects_update_auth" on public.projects for update using (auth.role() = 'authenticated') with check (auth.role() = 'authenticated');
+create policy "projects_delete_auth" on public.projects for delete using (auth.role() = 'authenticated');
+create policy "settings_select_public" on public.app_settings for select using (true);
+create policy "settings_manage_auth" on public.app_settings for all using (auth.role() = 'authenticated') with check (auth.role() = 'authenticated');
+insert into storage.buckets (id, name, public) values ('alshamel-media', 'alshamel-media', true) on conflict (id) do nothing;
+drop policy if exists "Public upload media" on storage.objects;
+drop policy if exists "Public read media" on storage.objects;
+create policy "media_select_public" on storage.objects for select using (bucket_id = 'alshamel-media');
+create policy "media_insert_validated" on storage.objects for insert with check (bucket_id = 'alshamel-media' and length(trim(coalesce(name, ''))) > 0);
+create policy "media_delete_auth" on storage.objects for delete using (bucket_id = 'alshamel-media' and auth.role() = 'authenticated');
+alter publication supabase_realtime add table public.workers, public.groups, public.group_messages, public.projects, public.app_settings;`;
+
+    const WILAYAS = [
+      "01 - أدرار","02 - الشلف","03 - الأغواط","04 - أم البواقي","05 - باتنة","06 - بجاية",
+      "07 - بسكرة","08 - بشار","09 - البليدة","10 - البويرة","11 - تمنراست","12 - تبسة",
+      "13 - تلمسان","14 - تيارت","15 - تيزي وزو","16 - الجزائر","17 - الجلفة","18 - جيجل",
+      "19 - سطيف","20 - سعيدة","21 - سكيكدة","22 - سيدي بلعباس","23 - عنابة","24 - قالمة",
+      "25 - قسنطينة","26 - المدية","27 - مستغانم","28 - المسيلة","29 - معسكر","30 - ورقلة",
+      "31 - وهران","32 - البيض","33 - إليزي","34 - برج بوعريريج","35 - بومرداس","36 - الطارف",
+      "37 - تندوف","38 - تيسمسيلت","39 - الوادي","40 - خنشلة","41 - سوق أهراس","42 - تيبازة",
+      "43 - ميلة","44 - عين الدفلى","45 - النعامة","46 - عين تموشنت","47 - غرداية","48 - غليزان",
+      "49 - تيميمون","50 - برج باجي مختار","51 - أولاد جلال","52 - بني عباس","53 - عين صالح",
+      "54 - عين قزام","55 - تقرت","56 - جانت","57 - المغير","58 - المنيعة"
+    ];
+
+    const PROFESSIONS = [
+      { name: "بناء", icon: "🧱" }, { name: "كهربائي", icon: "⚡" }, { name: "سباك (بلومبي)", icon: "🔧" },
+      { name: "طبيب", icon: "🩺" }, { name: "ممرض", icon: "💉" }, { name: "مهندس معماري / مدني", icon: "📐" },
+      { name: "نجار", icon: "🪚" }, { name: "حداد / تلحيم", icon: "⚒️" }, { name: "دهان (صباغ)", icon: "🎨" },
+      { name: "مبلط (فايونس)", icon: "🪟" }, { name: "جباص (بلاكو بلاتر)", icon: "🏛️" }, { name: "تقني تبريد وتكييف", icon: "❄️" },
+      { name: "ميكانيكي سيارات", icon: "🔩" }, { name: "مبرمج / مصمم مواقع", icon: "💻" }, { name: "سائق شاحنة / نقل", icon: "🚚" },
+      { name: "محامي / موثق", icon: "⚖️" }, { name: "فلاح / بستاني", icon: "🌿" }, { name: "أخرى", icon: "✨" }
+    ];
+
+    const SEED_WORKERS = [
+      { wilaya: "16 - الجزائر", profession: "بناء", name: "كمال بوزيدي", phone: "0550123456", commune: "باب الزوار", status: "available", note: "بناء هياكل وتلبيس، خبرة 12 سنة", access_pin: "PRO-1001" },
+      { wilaya: "16 - الجزائر", profession: "كهربائي", name: "رشيد حمدي", phone: "0661234567", commune: "القبة", status: "available", note: "تمديدات كهربائية للمنازل والعمارات", access_pin: "PRO-1002" },
+      { wilaya: "16 - الجزائر", profession: "سباك (بلومبي)", name: "ياسين بلحاج", phone: "", commune: "درارية", status: "available", note: "تركيب التدفئة المركزية والأنابيب", access_pin: "PRO-1003" },
+      { wilaya: "16 - الجزائر", profession: "طبيب", name: "د. سارة منصوري", phone: "0770987654", commune: "حيدرة", status: "available", note: "طب عام واستشارات منزلية", access_pin: "PRO-1004" },
+      { wilaya: "16 - الجزائر", profession: "دهان (صباغ)", name: "يوسف علاوي", phone: "0554321987", commune: "الحراش", status: "busy", note: "ديكور حديث ودهان واجهات", access_pin: "PRO-1005" },
+      { wilaya: "16 - الجزائر", profession: "مبلط (فايونس)", name: "طارق بن علي", phone: "", commune: "برج الكيفان", status: "available", note: "تركيب رخام وسيراميك بدقة عالية", access_pin: "PRO-1006" },
+      { wilaya: "16 - الجزائر", profession: "جباص (بلاكو بلاتر)", name: "سفيان قاسمي", phone: "0665112233", commune: "الشراقة", status: "available", note: "أسقف مستعارة وديكور جبس", access_pin: "PRO-1007" },
+      { wilaya: "16 - الجزائر", profession: "تقني تبريد وتكييف", name: "نذير تومي", phone: "0559887766", commune: "الرويبة", status: "available", note: "صيانة وتركيب المكيفات", access_pin: "PRO-1008" },
+      { wilaya: "16 - الجزائر", profession: "نجار", name: "عماد الدين", phone: "0771223344", commune: "بئر مراد رايس", status: "available", note: "أبواب خشبية ومطابخ عصرية", access_pin: "PRO-1009" },
+      { wilaya: "16 - الجزائر", profession: "حداد / تلحيم", name: "مصطفى زيدان", phone: "0551445566", commune: "الكاليتوس", status: "available", note: "أبواب حديدية وشبابيك حماية", access_pin: "PRO-1010" },
+      { wilaya: "16 - الجزائر", profession: "مهندس معماري / مدني", name: "م. أمين زروقي", phone: "0662334455", commune: "الأبيار", status: "available", note: "تصميم مخططات ومتابعة الشوانط", access_pin: "PRO-1011" },
+      { wilaya: "16 - الجزائر", profession: "ميكانيكي سيارات", name: "بلال عيسى", phone: "0557665544", commune: "حسين داي", status: "busy", note: "تشخيص أعطال بالكمبيوتر", access_pin: "PRO-1012" },
+      { wilaya: "16 - الجزائر", profession: "مبرمج / مصمم مواقع", name: "أيوب براهيمي", phone: "", commune: "بن عكنون", status: "available", note: "تطوير مواقع ومتاجر إلكترونية", access_pin: "PRO-1013" },
+      { wilaya: "16 - الجزائر", profession: "سائق شاحنة / نقل", name: "عبد القادر", phone: "0778990011", commune: "السويدانية", status: "available", note: "نقل مواد البناء والأثاث", access_pin: "PRO-1014" },
+      { wilaya: "16 - الجزائر", profession: "بناء", name: "حسين طالبي", phone: "0553221100", commune: "براقي", status: "available", note: "ترميم وتوسعة المنازل", access_pin: "PRO-1015" },
+      { wilaya: "16 - الجزائر", profession: "كهربائي", name: "وليد مكي", phone: "0552110099", commune: "دالي إبراهيم", status: "available", note: "كاميرات مراقبة وكهرباء صناعية", access_pin: "PRO-1016" },
+      { wilaya: "16 - الجزائر", profession: "سباك (بلومبي)", name: "فارس دريس", phone: "0668776655", commune: "عين البنيان", status: "available", note: "كشف التسربات وإصلاحها", access_pin: "PRO-1017" },
+      { wilaya: "16 - الجزائر", profession: "ممرض", name: "آسيا خالدي", phone: "0558119922", commune: "سيدي امحمد", status: "available", note: "عناية تمريضية وحقن في المنزل", access_pin: "PRO-1018" },
+      { wilaya: "16 - الجزائر", profession: "دهان (صباغ)", name: "حمزة بلقاسم", phone: "0773445566", commune: "زرالدة", status: "available", note: "صباغة داخلية وخارجية", access_pin: "PRO-1019" },
+      { wilaya: "16 - الجزائر", profession: "محامي / موثق", name: "الأستاذ سمير قادة", phone: "0555998877", commune: "الجزائر الوسطى", status: "available", note: "عقود تجارية واستشارات قانونية", access_pin: "PRO-1020" },
+      { wilaya: "16 - الجزائر", profession: "فلاح / بستاني", name: "رضا مسعودي", phone: "0663445511", commune: "الرويبة", status: "available", note: "تنسيق حدائق وأنظمة السقي", access_pin: "PRO-1021" },
+      { wilaya: "31 - وهران", profession: "كهربائي", name: "مصطفى وهراني", phone: "0550778899", commune: "بئر الجير", status: "available", note: "كهرباء المنازل والورشات", access_pin: "PRO-1022" }
+    ];
+
+    function getCustomerToken() {
+      let tok = localStorage.getItem("alshamel_customer_token");
+      if (!tok) {
+        tok = "CUST-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7);
+        localStorage.setItem("alshamel_customer_token", tok);
+      }
+      return tok;
+    }
+    const CUSTOMER_TOKEN = getCustomerToken();
+
+    let sbClient = null;
+    let sbConnected = false;
+    let sbErrorDetail = "";
+    let realtimeChannel = null;
+    let workersCache = [];
+    let groupsCache = [];
+    let messagesByGroup = {};
+    let projectsCache = [];
+    let appSettings = { ads_enabled: false, pay_enabled: false };
+    let isAdminMode = localStorage.getItem("alshamel_admin_mode") === "1";
+    let unlockedGroupIds = JSON.parse(localStorage.getItem("alshamel_unlocked_groups") || "[]");
+    let myWorkerIds = JSON.parse(localStorage.getItem("alshamel_my_worker_ids") || "[]");
+    let memberDisplayNames = JSON.parse(localStorage.getItem("alshamel_member_names") || "{}");
+    let currentSearchCriteria = null;
+    let currentSearchPage = 0;
+    let currentSearchTotal = 0;
+    let currentChatTab = "direct";
+    let activeGroupId = null;
+    let activeDirectChatId = null;
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let isRecording = false;
+    let activeRecordingBtn = null;
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+    function showToast(msg) {
+      const t = document.getElementById("toastMsg");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2800);
+    }
+    function formatTime(iso) {
+      const d = iso ? new Date(iso) : new Date();
+      return d.getHours().toString().padStart(2, "0") + ":" + d.getMinutes().toString().padStart(2, "0");
+    }
+    function getSupabaseCreds() {
+      const url = localStorage.getItem("alshamel_sb_url") || DEFAULT_SUPABASE_URL;
+      const key = localStorage.getItem("alshamel_sb_key") || DEFAULT_SUPABASE_ANON_KEY;
+      return { url: url.trim(), key: key.trim() };
+    }
+
+    async function connectAndSyncSupabase() {
+      const { url, key } = getSupabaseCreds();
+      if (!url || !key || !window.supabase) {
+        sbClient = null;
+        sbConnected = false;
+        sbErrorDetail = "لم يتم إدخال رابط ومفتاح Supabase بعد.";
+        updateSupabaseStatusUI();
+        loadFallbackLocalData();
+        return;
+      }
+      try {
+        sbClient = window.supabase.createClient(url, key);
+        const { error } = await sbClient.from("workers").select("id", { head: true, count: "exact" });
+        if (error) {
+          sbConnected = false;
+          sbErrorDetail = error.message;
+          updateSupabaseStatusUI();
+          loadFallbackLocalData();
+          return;
+        }
+        sbConnected = true;
+        sbErrorDetail = "";
+        updateSupabaseStatusUI();
+        await Promise.all([fetchWorkersAll(), fetchGroups(), fetchProjects(), fetchAppSettings()]);
+        setupRealtimeSubscriptions();
+      } catch (err) {
+        sbConnected = false;
+        sbErrorDetail = err.message || "فشل الاتصال";
+        updateSupabaseStatusUI();
+        loadFallbackLocalData();
+      }
+    }
+
+    function updateSupabaseStatusUI() {
+      const pill = document.getElementById("supabaseStatusPill");
+      const heroBadge = document.getElementById("heroDbBadge");
+      const modalBox = document.getElementById("sbLiveStatusBox");
+      if (sbConnected) {
+        pill.textContent = "متصل (حي)";
+        pill.className = "supabase-pill connected";
+        heroBadge.textContent = "🟢 قاعدة البيانات: Supabase مباشر";
+        if (modalBox) {
+          modalBox.className = "alert-box alert-success show";
+          modalBox.textContent = "✅ متصل فعلياً بقاعدة بيانات Supabase (الجداول والبث المباشر فعّالان).";
+        }
+      } else if (sbErrorDetail && sbErrorDetail !== "لم يتم إدخال رابط ومفتاح Supabase بعد.") {
+        pill.textContent = "خطأ ربط";
+        pill.className = "supabase-pill error";
+        heroBadge.textContent = "🔴 تنبيه ربط Supabase";
+        if (modalBox) {
+          modalBox.className = "alert-box alert-error show";
+          modalBox.textContent = `❌ خطأ Supabase: ${sbErrorDetail} (تأكد من تشغيل كود SQL المحدّث).`;
+        }
+      } else {
+        pill.textContent = "بانتظار المفاتيح";
+        pill.className = "supabase-pill";
+        heroBadge.textContent = "🟡 وضع تجريبي (اربط Supabase من قائمة المدير)";
+        if (modalBox) {
+          modalBox.className = "alert-box alert-error show";
+          modalBox.textContent = "🟡 أدخل Supabase URL و Anon Key واضغط (حفظ والاتصال المباشر) لتشغيل القاعدة الحية.";
+        }
+      }
+    }
+
+    function setupRealtimeSubscriptions() {
+      if (!sbClient) return;
+      if (realtimeChannel) sbClient.removeChannel(realtimeChannel);
+      realtimeChannel = sbClient
+        .channel("alshamel-live")
+        .on("postgres_changes", { event: "*", schema: "public", table: "workers" }, async () => {
+          await fetchWorkersAll();
+          if (currentSearchCriteria) executeSearch(currentSearchPage);
+        })
+        .on("postgres_changes", { event: "*", schema: "public", table: "groups" }, async () => {
+          await fetchGroups();
+        })
+        .on("postgres_changes", { event: "INSERT", schema: "public", table: "group_messages" }, (payload) => {
+          const msg = payload.new;
+          if (!messagesByGroup[msg.group_id]) messagesByGroup[msg.group_id] = [];
+          if (!messagesByGroup[msg.group_id].some(m => m.id === msg.id)) {
+            messagesByGroup[msg.group_id].push(msg);
+            if (activeGroupId === msg.group_id) renderChatMessages();
+            if (activeDirectChatId === msg.group_id) renderDirectModalMessages();
+          }
+        })
+        .on("postgres_changes", { event: "*", schema: "public", table: "projects" }, async () => {
+          await fetchProjects();
+        })
+        .on("postgres_changes", { event: "*", schema: "public", table: "app_settings" }, async () => {
+          await fetchAppSettings();
+        })
+        .subscribe();
+    }
+
+    function loadFallbackLocalData() {
+      workersCache = JSON.parse(localStorage.getItem("alshamel_local_workers") || "null") || SEED_WORKERS.map((w, i) => ({ ...w, id: i + 1, created_at: new Date().toISOString() }));
+      groupsCache = JSON.parse(localStorage.getItem("alshamel_local_groups") || "null") || [
+        { id: "grp-demo-1", name: "ورشة بناء فيلا - الجزائر", access_code: "SH-2026", chat_type: "group", worker_id: null, customer_token: "", members: ["المدير", "كمال بوزيدي", "رشيد حمدي"], created_at: new Date().toISOString() }
+      ];
+      messagesByGroup = JSON.parse(localStorage.getItem("alshamel_local_msgs") || "null") || {
+        "grp-demo-1": [
+          { id: 1, group_id: "grp-demo-1", sender_name: "كمال بوزيدي", sender_role: "member", msg_type: "text", text_content: "السلام عليكم، وصلنا إلى الورشة.", created_at: new Date().toISOString() }
+        ]
+      };
+      projectsCache = JSON.parse(localStorage.getItem("alshamel_local_projects") || "null") || [
+        { id: 1, title: "مطلوب فريق بناء وتشطيب لمشروع 4 شقق", wilaya: "16 - الجزائر", phone: "0550889900", created_at: new Date().toISOString() }
+      ];
+      appSettings = JSON.parse(localStorage.getItem("alshamel_local_settings") || '{"ads_enabled":false,"pay_enabled":false}');
+      applySettingsUI();
+      refreshCounters();
+      renderProjects();
+      renderGroupsSidebar();
+    }
+
+    function saveLocalFallback() {
+      localStorage.setItem("alshamel_local_workers", JSON.stringify(workersCache));
+      localStorage.setItem("alshamel_local_groups", JSON.stringify(groupsCache));
+      localStorage.setItem("alshamel_local_msgs", JSON.stringify(messagesByGroup));
+      localStorage.setItem("alshamel_local_projects", JSON.stringify(projectsCache));
+      localStorage.setItem("alshamel_local_settings", JSON.stringify(appSettings));
+    }
+
+    async function fetchWorkersAll() {
+      if (!sbConnected) return;
+      const { data, error } = await sbClient.from("workers").select("*").order("created_at", { ascending: false });
+      if (!error && data) { workersCache = data; refreshCounters(); }
+    }
+    async function fetchGroups() {
+      if (!sbConnected) return;
+      const { data, error } = await sbClient.from("groups").select("*").order("created_at", { ascending: false });
+      if (!error && data) { groupsCache = data; refreshCounters(); renderGroupsSidebar(); }
+    }
+    async function fetchMessagesForGroup(groupId) {
+      if (!sbConnected) return;
+      const { data, error } = await sbClient
+        .from("group_messages")
+        .select("*")
+        .eq("group_id", groupId)
+        .order("created_at", { ascending: true });
+      if (!error && data) {
+        messagesByGroup[groupId] = data;
+        if (activeGroupId === groupId) renderChatMessages();
+        if (activeDirectChatId === groupId) renderDirectModalMessages();
+      }
+    }
+    async function fetchProjects() {
+      if (!sbConnected) return;
+      const { data, error } = await sbClient.from("projects").select("*").order("created_at", { ascending: false });
+      if (!error && data) { projectsCache = data; refreshCounters(); renderProjects(); }
+    }
+    async function fetchAppSettings() {
+      if (!sbConnected) return;
+      const { data, error } = await sbClient.from("app_settings").select("*").eq("id", "global").maybeSingle();
+      if (!error && data) { appSettings = { ads_enabled: !!data.ads_enabled, pay_enabled: !!data.pay_enabled }; applySettingsUI(); }
+    }
+
+    function isChatVisibleToMe(chat) {
+      if (isAdminMode) return true;
+      const type = chat.chat_type || "group";
+      if (type === "direct") {
+        if (chat.customer_token && chat.customer_token === CUSTOMER_TOKEN) return true;
+        if (chat.worker_id && myWorkerIds.includes(Number(chat.worker_id))) return true;
+        return unlockedGroupIds.includes(chat.id);
+      }
+      return unlockedGroupIds.includes(chat.id);
+    }
+
+    function getVisibleChatsByTab(tabType) {
+      return groupsCache.filter(g => (g.chat_type || "group") === tabType && isChatVisibleToMe(g));
+    }
+
+    function refreshCounters() {
+      const totalVisible = groupsCache.filter(isChatVisibleToMe).length;
+      document.getElementById("statWorkers").textContent = `👷 المسجلون: ${workersCache.length}`;
+      document.getElementById("statGroups").textContent = `💬 المحادثات الخاصة: ${groupsCache.length}`;
+      document.getElementById("groupsCountBadge").textContent = totalVisible;
+      document.getElementById("adminWorkersCount").textContent = workersCache.length;
+      document.getElementById("adminGroupsCount").textContent = groupsCache.length;
+      document.getElementById("adminProjectsCount").textContent = projectsCache.length;
+    }
+
+    function initSelects() {
+      ["searchWilaya", "regWilaya", "projWilaya"].forEach(id => {
+        const el = document.getElementById(id);
+        WILAYAS.forEach(w => {
+          const opt = document.createElement("option");
+          opt.value = w;
+          opt.textContent = w;
+          el.appendChild(opt);
+        });
+      });
+      const searchProf = document.getElementById("searchProfession");
+      const regProf = document.getElementById("regProfession");
+      const dir = document.getElementById("professionsDirectory");
+      PROFESSIONS.forEach(p => {
+        const o1 = document.createElement("option");
+        o1.value = p.name;
+        o1.textContent = `${p.icon} ${p.name}`;
+        searchProf.appendChild(o1);
+        const o2 = document.createElement("option");
+        o2.value = p.name;
+        o2.textContent = `${p.icon} ${p.name}`;
+        regProf.appendChild(o2);
+        if (p.name !== "أخرى") {
+          const tile = document.createElement("div");
+          tile.className = "prof-tile";
+          tile.innerHTML = `<div style="font-size:1.6rem;margin-bottom:6px;">${p.icon}</div><div>${p.name}</div>`;
+          tile.onclick = () => {
+            switchSection("searchSection");
+            document.getElementById("searchProfession").value = p.name;
+            if (!document.getElementById("searchWilaya").value) {
+              document.getElementById("searchWilaya").value = "16 - الجزائر";
+            }
+            executeSearch(0);
+          };
+          dir.appendChild(tile);
+        }
+      });
+    }
+
+    function switchSection(targetId) {
+      document.querySelectorAll(".section-panel").forEach(p => p.classList.remove("active"));
+      document.getElementById(targetId).classList.add("active");
+      document.querySelectorAll(".nav-pill").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.target === targetId);
+      });
+      if (targetId === "chatSection") renderGroupsSidebar();
+      if (targetId === "projectsSection") renderProjects();
+    }
+
+    document.querySelectorAll(".nav-pill").forEach(btn => {
+      btn.addEventListener("click", () => switchSection(btn.dataset.target));
+    });
+    document.getElementById("openChatTopBtn").addEventListener("click", () => {
+      switchSection("chatSection");
+      document.getElementById("chatSection").scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.getElementById("regProfession").addEventListener("change", function () {
+      document.getElementById("customProfWrap").style.display = this.value === "أخرى" ? "flex" : "none";
+    });
+
+    document.getElementById("registerForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const alertBox = document.getElementById("registerAlert");
+      const wEl = document.getElementById("regWilaya");
+      const pEl = document.getElementById("regProfession");
+      const cpEl = document.getElementById("regCustomProf");
+      const btn = document.getElementById("regSubmitBtn");
+      [wEl, pEl, cpEl].forEach(el => el.classList.remove("input-error"));
+      alertBox.className = "alert-box";
+      const missing = [];
+      if (!wEl.value) { missing.push("الولاية"); wEl.classList.add("input-error"); }
+      if (!pEl.value) { missing.push("المهنة"); pEl.classList.add("input-error"); }
+      if (pEl.value === "أخرى" && !cpEl.value.trim()) { missing.push("المهنة المخصصة"); cpEl.classList.add("input-error"); }
+      if (missing.length > 0) {
+        alertBox.textContent = `⚠️ تنبيه: يرجى ملء الخانات الإجبارية التالية: ${missing.join(" و ")}.`;
+        alertBox.className = "alert-box alert-error show";
+        return;
+      }
+      const generatedPin = "PRO-" + Math.floor(1000 + Math.random() * 9000);
+      const payload = {
+        wilaya: wEl.value,
+        profession: pEl.value === "أخرى" ? cpEl.value.trim() : pEl.value,
+        name: document.getElementById("regName").value.trim(),
+        phone: document.getElementById("regPhone").value.trim(),
+        commune: document.getElementById("regCommune").value.trim(),
+        status: document.getElementById("regStatus").value,
+        note: document.getElementById("regNote").value.trim(),
+        access_pin: generatedPin
+      };
+      btn.disabled = true;
+      btn.textContent = "⏳ جاري الحفظ...";
+      let savedWorker = null;
+      if (sbConnected) {
+        const { data, error } = await sbClient.from("workers").insert([payload]).select().single();
+        btn.disabled = false;
+        btn.textContent = "✅ حفظ ونشر في الشامل";
+        if (error) {
+          alertBox.textContent = `❌ خطأ أثناء الحفظ في Supabase: ${error.message}`;
+          alertBox.className = "alert-box alert-error show";
+          return;
+        }
+        savedWorker = data;
+        workersCache.unshift(data);
+      } else {
+        btn.disabled = false;
+        btn.textContent = "✅ حفظ ونشر في الشامل";
+        savedWorker = { ...payload, id: Date.now(), created_at: new Date().toISOString() };
+        workersCache.unshift(savedWorker);
+        saveLocalFallback();
+      }
+      if (savedWorker && savedWorker.id && !myWorkerIds.includes(Number(savedWorker.id))) {
+        myWorkerIds.push(Number(savedWorker.id));
+        localStorage.setItem("alshamel_my_worker_ids", JSON.stringify(myWorkerIds));
+      }
+      refreshCounters();
+      this.reset();
+      document.getElementById("customProfWrap").style.display = "none";
+      alertBox.innerHTML = `✅ تم تسجيلك وحفظ بياناتك بنجاح! رمزك السري لاستقبال رسائل الزبائن من أي جهاز هو: <strong dir="ltr" style="background:#fff;padding:2px 8px;border-radius:6px;border:1px solid #86efac;">${generatedPin}</strong>`;
+      alertBox.className = "alert-box alert-success show";
+      showToast("تم التسجيل بنجاح");
+    });
+
+    document.getElementById("searchForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      executeSearch(0);
+    });
+
+    async function executeSearch(page = 0) {
+      const wEl = document.getElementById("searchWilaya");
+      const pEl = document.getElementById("searchProfession");
+      const avail = document.getElementById("searchAvailability").value;
+      const alertBox = document.getElementById("searchAlert");
+      const grid = document.getElementById("workersResultsGrid");
+      [wEl, pEl].forEach(el => el.classList.remove("input-error"));
+      alertBox.className = "alert-box";
+      const missing = [];
+      if (!wEl.value) { missing.push("الولاية"); wEl.classList.add("input-error"); }
+      if (!pEl.value) { missing.push("نوع المهنة"); pEl.classList.add("input-error"); }
+      if (missing.length > 0) {
+        alertBox.textContent = `⚠️ تنبيه: يرجى تحديد الخانات الإجبارية للبحث (${missing.join(" و ")}).`;
+        alertBox.className = "alert-box alert-error show";
+        return;
+      }
+      currentSearchCriteria = { wilaya: wEl.value, profession: pEl.value, avail };
+      currentSearchPage = page;
+      let batch = [];
+      const start = page * 10;
+      const end = start + 9;
+      if (sbConnected) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:24px;color:#64748b;">⏳ جاري جلب النتائج من Supabase...</div>`;
+        let query = sbClient.from("workers").select("*", { count: "exact" }).eq("wilaya", wEl.value);
+        if (pEl.value !== "ALL") query = query.eq("profession", pEl.value);
+        if (avail === "available") query = query.eq("status", "available");
+        const { data, count, error } = await query.order("created_at", { ascending: false }).range(start, end);
+        if (error) {
+          grid.innerHTML = `<div style="grid-column:1/-1;color:#b91c1c;text-align:center;">خطأ في البحث: ${escapeHtml(error.message)}</div>`;
+          return;
+        }
+        batch = data || [];
+        currentSearchTotal = count || 0;
+      } else {
+        const filtered = workersCache.filter(w => {
+          const mW = w.wilaya === wEl.value;
+          const mP = pEl.value === "ALL" ? true : w.profession === pEl.value;
+          const mA = avail === "ALL" ? true : w.status === "available";
+          return mW && mP && mA;
+        });
+        currentSearchTotal = filtered.length;
+        batch = filtered.slice(start, start + 10);
+      }
+      renderSearchBatch(batch, start);
+    }
+
+    function renderSearchBatch(batch, start) {
+      const grid = document.getElementById("workersResultsGrid");
+      const meta = document.getElementById("resultsMeta");
+      const batchBadge = document.getElementById("batchIndicator");
+      const pagBar = document.getElementById("paginationBar");
+      const nextBtn = document.getElementById("nextBatchBtn");
+      const prevBtn = document.getElementById("prevBatchBtn");
+      grid.innerHTML = "";
+      if (currentSearchTotal === 0) {
+        meta.textContent = "لم يتم العثور على مسجلين مطابقين لخياراتك حالياً.";
+        batchBadge.style.display = "none";
+        pagBar.style.display = "none";
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:26px; color:#64748b;">لا توجد نتائج لهذه الولاية والمهنة بعد.</div>`;
+        return;
+      }
+      const shownEnd = start + batch.length;
+      meta.textContent = `إجمالي المطابقين: ${currentSearchTotal} نتيجة (اضغط على أي مهني لعرض بياناته والتواصل معه)`;
+      batchBadge.style.display = "inline-flex";
+      batchBadge.textContent = `عرض ${start + 1} إلى ${shownEnd} من أصل ${currentSearchTotal}`;
+      batch.forEach(w => {
+        const displayName = w.name ? escapeHtml(w.name) : "حرفي / مهني مسجّل";
+        const initial = displayName.charAt(0);
+        const statusHtml = w.status === "busy" ? `<span class="badge badge-busy">🔴 مشغول</span>` : `<span class="badge badge-avail">🟢 متاح الآن</span>`;
+        const cleanPhone = (w.phone || "").trim();
+        const phoneLineHtml = cleanPhone
+          ? `<div class="worker-phone-line">📞 الهاتف: <span dir="ltr">${escapeHtml(cleanPhone)}</span></div>`
+          : `<div class="worker-phone-line" style="color:#64748b;font-weight:600;">📞 الهاتف: غير مضاف (التواصل عبر الرسائل المباشرة)</div>`;
+        const card = document.createElement("div");
+        card.className = "worker-card clickable";
+        card.innerHTML = `
+          <div>
+            <div class="worker-top">
+              <div style="display:flex; gap:10px; align-items:center;">
+                <div class="worker-avatar">${initial}</div>
+                <div>
+                  <h3 style="font-size:1rem;font-weight:800;">${displayName}</h3>
+                  <div style="font-size:0.78rem;color:#64748b;">${w.commune ? "📍 " + escapeHtml(w.commune) : "📍 الولاية كاملة"}</div>
+                </div>
+              </div>
+              ${statusHtml}
+            </div>
+            <div class="badges-row">
+              <span class="badge badge-prof">${escapeHtml(w.profession)}</span>
+              <span class="badge badge-wilaya">${escapeHtml(w.wilaya)}</span>
+            </div>
+            ${phoneLineHtml}
+            ${w.note ? `<div class="worker-note">${escapeHtml(w.note)}</div>` : ""}
+          </div>
+          <div class="worker-actions">
+            <button type="button" class="btn btn-messenger btn-sm direct-chat-trigger">💬 تواصل مباشر</button>
+            ${cleanPhone ? `<a href="tel:${escapeHtml(cleanPhone)}" class="btn btn-indigo btn-sm phone-call-trigger">📞 اتصال</a>` : ""}
+          </div>
+        `;
+        card.addEventListener("click", () => openWorkerDetailsModal(w));
+        card.querySelector(".direct-chat-trigger").addEventListener("click", (e) => {
+          e.stopPropagation();
+          openDirectChatWithWorker(w);
+        });
+        const callLink = card.querySelector(".phone-call-trigger");
+        if (callLink) callLink.addEventListener("click", (e) => e.stopPropagation());
+        grid.appendChild(card);
+      });
+      const hasNext = shownEnd < currentSearchTotal;
+      const hasPrev = currentSearchPage > 0;
+      pagBar.style.display = (hasNext || hasPrev) ? "flex" : "none";
+      nextBtn.style.display = hasNext ? "inline-flex" : "none";
+      prevBtn.style.display = hasPrev ? "inline-flex" : "none";
+    }
+
+    function openWorkerDetailsModal(w) {
+      const displayName = w.name ? escapeHtml(w.name) : "حرفي / مهني مسجّل";
+      const cleanPhone = (w.phone || "").trim();
+      const body = document.getElementById("workerDetailsBody");
+      body.innerHTML = `
+        <div class="worker-detail-box">
+          <div class="detail-row"><span>الاسم:</span><strong>${displayName}</strong></div>
+          <div class="detail-row"><span>الولاية:</span><strong>${escapeHtml(w.wilaya)}</strong></div>
+          <div class="detail-row"><span>البلدية / الحي:</span><strong>${escapeHtml(w.commune || "غير محدد")}</strong></div>
+          <div class="detail-row"><span>المهنة:</span><strong>${escapeHtml(w.profession)}</strong></div>
+          <div class="detail-row"><span>رقم الهاتف:</span><strong dir="ltr">${cleanPhone ? escapeHtml(cleanPhone) : "غير مضاف"}</strong></div>
+          <div class="detail-row"><span>الحالة:</span><strong>${w.status === "busy" ? "🔴 مشغول حالياً" : "🟢 متاح للعمل الآن"}</strong></div>
+          ${w.note ? `<div class="detail-row"><span>نبذة:</span><span>${escapeHtml(w.note)}</span></div>` : ""}
+        </div>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <button type="button" class="btn btn-messenger" id="modalOpenDirectChatBtn">
+            💬 تواصل مباشر الآن (رسائل • فوكال • فيديو • صور)
+          </button>
+          ${cleanPhone ? `
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <a href="tel:${escapeHtml(cleanPhone)}" class="btn btn-indigo" style="flex:1;">📞 اتصال مباشر</a>
+              <button type="button" class="btn btn-outline" style="flex:1;" onclick="copyPhone('${escapeHtml(cleanPhone)}')">📋 نسخ الرقم</button>
+            </div>
+          ` : ""}
+        </div>
+      `;
+      document.getElementById("modalOpenDirectChatBtn").onclick = () => {
+        closeModal("workerDetailsModal");
+        openDirectChatWithWorker(w);
+      };
+      openModal("workerDetailsModal");
+    }
+
+    document.getElementById("nextBatchBtn").addEventListener("click", () => {
+      executeSearch(currentSearchPage + 1);
+      document.getElementById("resultsCard").scrollIntoView({ behavior: "smooth" });
+    });
+    document.getElementById("prevBatchBtn").addEventListener("click", () => {
+      if (currentSearchPage > 0) executeSearch(currentSearchPage - 1);
+      document.getElementById("resultsCard").scrollIntoView({ behavior: "smooth" });
+    });
+    document.getElementById("resetSearchBtn").addEventListener("click", () => {
+      document.getElementById("searchForm").reset();
+      document.getElementById("searchAlert").className = "alert-box";
+      document.getElementById("workersResultsGrid").innerHTML = "";
+      document.getElementById("paginationBar").style.display = "none";
+      document.getElementById("batchIndicator").style.display = "none";
+      document.getElementById("resultsMeta").textContent = 'اختر الولاية والمهنة واضغط "بحث فوري"';
+      currentSearchCriteria = null;
+    });
+    function copyPhone(num) {
+      navigator.clipboard.writeText(num).then(() => showToast(`تم نسخ الرقم: ${num}`));
+    }
+
+    async function openDirectChatWithWorker(worker) {
+      const workerName = (worker.name || "").trim() || `مهني (${worker.profession})`;
+      const workerIdNum = Number(worker.id);
+      let existing = groupsCache.find(g => (g.chat_type || "group") === "direct" && Number(g.worker_id) === workerIdNum && g.customer_token === CUSTOMER_TOKEN);
+      if (!existing) {
+        const newDirect = {
+          id: "dir-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+          name: `${workerName} — ${worker.profession}`,
+          access_code: "DIR-" + Math.floor(1000 + Math.random() * 9000),
+          chat_type: "direct",
+          worker_id: workerIdNum,
+          customer_token: CUSTOMER_TOKEN,
+          members: ["الزبون", workerName]
+        };
+        if (sbConnected) {
+          const { data, error } = await sbClient.from("groups").insert([newDirect]).select().single();
+          if (error) return showToast("خطأ فتح المحادثة: " + error.message);
+          existing = data;
+          groupsCache.unshift(existing);
+          await sbClient.from("group_messages").insert([{
+            group_id: existing.id,
+            sender_name: "النظام",
+            sender_role: "system",
+            msg_type: "text",
+            text_content: `تم فتح محادثة مباشرة خاصة بينك وبين ${workerName} (${worker.profession} - ${worker.wilaya}). يمكنك إرسال رسالة أو فوكال أو صورة أو فيديو.`
+          }]);
+        } else {
+          existing = { ...newDirect, created_at: new Date().toISOString() };
+          groupsCache.unshift(existing);
+          messagesByGroup[existing.id] = [{
+            id: Date.now(),
+            group_id: existing.id,
+            sender_name: "النظام",
+            sender_role: "system",
+            msg_type: "text",
+            text_content: `تم فتح محادثة مباشرة خاصة بينك وبين ${workerName} (${worker.profession} - ${worker.wilaya}).`,
+            created_at: new Date().toISOString()
+          }];
+          saveLocalFallback();
+        }
+      }
+      unlockGroupLocally(existing.id, "الزبون");
+      activeDirectChatId = existing.id;
+      document.getElementById("directModalTitle").textContent = `💬 ${workerName}`;
+      document.getElementById("directModalSub").textContent = `${worker.profession} • ${worker.wilaya}` + (worker.phone ? ` • 📞 ${worker.phone}` : "");
+      if (sbConnected) await fetchMessagesForGroup(existing.id);
+      renderDirectModalMessages();
+      refreshCounters();
+      openModal("directChatModal");
+    }
+
+    function renderDirectModalMessages() {
+      const box = document.getElementById("directChatMessagesBox");
+      const chat = groupsCache.find(g => g.id === activeDirectChatId);
+      if (!chat) return;
+      renderMessagesIntoBox(box, chat);
+    }
+
+    async function startDirectChat(title, sub) {
+      await openDirectChatWithWorker({ id: Date.now(), name: title, profession: sub, wilaya: sub, phone: "" });
+    }
+
+    document.getElementById("workerPinLoginBtn").addEventListener("click", () => openModal("workerLoginModal"));
+    document.getElementById("workerPinSubmitBtn").addEventListener("click", async () => {
+      const pin = document.getElementById("workerPinInput").value.trim().toUpperCase();
+      if (!pin) return showToast("⚠️ أدخل رمز صاحب المهنة");
+      let worker = workersCache.find(w => (w.access_pin || "").toUpperCase() === pin);
+      if (!worker && sbConnected) {
+        const { data } = await sbClient.from("workers").select("*").eq("access_pin", pin).maybeSingle();
+        if (data) worker = data;
+      }
+      if (!worker) return showToast("⚠️ الرمز غير صحيح");
+      if (!myWorkerIds.includes(Number(worker.id))) {
+        myWorkerIds.push(Number(worker.id));
+        localStorage.setItem("alshamel_my_worker_ids", JSON.stringify(myWorkerIds));
+      }
+      closeModal("workerLoginModal");
+      document.getElementById("workerPinInput").value = "";
+      switchChatTab("direct");
+      refreshCounters();
+      renderGroupsSidebar();
+      showToast(`أهلاً ${worker.name || "بك"}! تم فتح محادثات الزبائن الخاصة بك`);
+    });
+
+    function switchChatTab(tab) {
+      currentChatTab = tab;
+      document.getElementById("tabDirectChatsBtn").classList.toggle("active", tab === "direct");
+      document.getElementById("tabGroupChatsBtn").classList.toggle("active", tab === "group");
+      document.getElementById("directTabActions").style.display = tab === "direct" ? "flex" : "none";
+      document.getElementById("groupTabActions").style.display = tab === "group" ? "flex" : "none";
+      document.getElementById("sidebarTitle").textContent = tab === "direct" ? "محادثاتك المباشرة (1 مع 1)" : "مجموعاتك الخاصة (2 إلى 10)";
+      activeGroupId = null;
+      renderGroupsSidebar();
+    }
+
+    function unlockGroupLocally(groupId, myName) {
+      if (!unlockedGroupIds.includes(groupId)) {
+        unlockedGroupIds.push(groupId);
+        localStorage.setItem("alshamel_unlocked_groups", JSON.stringify(unlockedGroupIds));
+      }
+      if (myName) {
+        memberDisplayNames[groupId] = myName;
+        localStorage.setItem("alshamel_member_names", JSON.stringify(memberDisplayNames));
+      }
+      refreshCounters();
+    }
+
+    function renderGroupsSidebar() {
+      const list = document.getElementById("groupsList");
+      const visible = getVisibleChatsByTab(currentChatTab);
+      document.getElementById("visibleGroupsCount").textContent = `${visible.length} متاحة`;
+      document.getElementById("adminDirectBadge").style.display = isAdminMode ? "inline-flex" : "none";
+      list.innerHTML = "";
+      if (visible.length === 0) {
+        list.innerHTML = currentChatTab === "direct"
+          ? `<div style="padding:14px; font-size:0.83rem; color:#475569; background:#fff; border:1px dashed #cbd5e1; border-radius:12px;">💬 لا توجد محادثات مباشرة مفتوحة حالياً.<br><br>• ابحث عن مهني واضغط عليه لمراسلته مباشرة<br>• أو ادخل برمز صاحب المهنة إذا كنت مسجلاً</div>`
+          : `<div style="padding:14px; font-size:0.83rem; color:#475569; background:#fff; border:1px dashed #cbd5e1; border-radius:12px;">🔒 المجموعات الخاصة محجوبة عن العامة.<br><br>• أنشئ مجموعة جديدة (2 إلى 10 أعضاء)<br>• أو أدخل كود المجموعة للانضمام</div>`;
+        activeGroupId = null;
+        renderChatMessages();
+        return;
+      }
+      visible.forEach(g => {
+        const isDirect = (g.chat_type || "group") === "direct";
+        const div = document.createElement("div");
+        div.className = "group-item" + (g.id === activeGroupId ? " active" : "");
+        div.innerHTML = `
+          <div style="font-weight:800; font-size:0.9rem;">${isDirect ? "💬 " : "👥 "}${escapeHtml(g.name)}</div>
+          <div style="font-size:0.75rem; color:#64748b; margin-top:4px; display:flex; justify-content:space-between;">
+            <span>${isDirect ? "محادثة 1 مع 1" : `👥 ${(g.members || []).length} / 10 أعضاء`}</span>
+            <span>${isDirect ? "خاصة" : `🔑 ${escapeHtml(g.access_code)}`}</span>
+          </div>
+        `;
+        div.onclick = () => selectGroup(g.id);
+        list.appendChild(div);
+      });
+      if (activeGroupId && !visible.some(g => g.id === activeGroupId)) {
+        activeGroupId = visible[0].id;
+      } else if (!activeGroupId && visible.length > 0) {
+        activeGroupId = visible[0].id;
+      }
+      if (activeGroupId) selectGroup(activeGroupId, false);
+    }
+
+    async function selectGroup(groupId, fetchFresh = true) {
+      activeGroupId = groupId;
+      renderGroupsSidebarHighlight();
+      if (fetchFresh && sbConnected) await fetchMessagesForGroup(groupId);
+      renderChatMessages();
+    }
+
+    function renderGroupsSidebarHighlight() {
+      const visible = getVisibleChatsByTab(currentChatTab);
+      const items = document.querySelectorAll("#groupsList .group-item");
+      visible.forEach((g, idx) => {
+        if (items[idx]) items[idx].classList.toggle("active", g.id === activeGroupId);
+      });
+    }
+
+    function getMySenderIdentity(chat) {
+      if (isAdminMode) return { name: "المدير", role: "admin" };
+      if ((chat.chat_type || "group") === "direct") {
+        if (chat.worker_id && myWorkerIds.includes(Number(chat.worker_id))) {
+          const w = workersCache.find(x => Number(x.id) === Number(chat.worker_id));
+          return { name: (w && w.name) ? w.name : "صاحب المهنة", role: "worker" };
+        }
+        return { name: "الزبون", role: "customer" };
+      }
+      return { name: memberDisplayNames[chat.id] || chat.members?.[0] || "عضو", role: "member" };
+    }
+
+    function renderMessagesIntoBox(box, chat) {
+      box.innerHTML = "";
+      const msgs = messagesByGroup[chat.id] || [];
+      if (msgs.length === 0) {
+        box.innerHTML = `<div style="margin:auto; color:#64748b;">لا توجد رسائل بعد. ابدأ المحادثة الآن!</div>`;
+        return;
+      }
+      const me = getMySenderIdentity(chat);
+      msgs.forEach(m => {
+        const isMe = (m.sender_name === me.name && m.sender_role === me.role) || (isAdminMode && m.sender_role === "admin");
+        const b = document.createElement("div");
+        b.className = "msg-bubble" + (isMe ? " me" : "");
+        let contentHtml = "";
+        if (m.msg_type === "text") contentHtml = `<div>${escapeHtml(m.text_content)}</div>`;
+        if (m.msg_type === "image") contentHtml = `<img src="${m.media_url}" alt="صورة" onclick="window.open(this.src,'_blank')" />`;
+        if (m.msg_type === "video") contentHtml = `<video src="${m.media_url}" controls></video>`;
+        if (m.msg_type === "audio") contentHtml = `<div>🎙️ رسالة صوتية (فوكال)</div><audio src="${m.media_url}" controls></audio>`;
+        b.innerHTML = `<div class="msg-sender"><span>${escapeHtml(m.sender_name)}</span><span>${formatTime(m.created_at)}</span></div>${contentHtml}`;
+        box.appendChild(b);
+      });
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function renderChatMessages() {
+      const box = document.getElementById("chatMessagesBox");
+      const composer = document.getElementById("chatComposerBar");
+      const titleEl = document.getElementById("activeGroupName");
+      const membersEl = document.getElementById("activeGroupMembers");
+      const manageBtn = document.getElementById("manageMembersBtn");
+      const typeBadge = document.getElementById("activeChatTypeBadge");
+      const chat = getVisibleChatsByTab(currentChatTab).find(g => g.id === activeGroupId);
+      if (!chat) {
+        titleEl.textContent = currentChatTab === "direct" ? "اختر محادثة مباشرة" : "المجموعات الخاصة محمية عن العامة";
+        membersEl.textContent = currentChatTab === "direct" ? "تواصل 1 مع 1 بين الزبون وصاحب المهنة" : "أنشئ مجموعة (2-10) أو ادخل بكود المجموعة";
+        manageBtn.style.display = "none";
+        composer.style.display = "none";
+        box.innerHTML = `<div style="margin:auto; text-align:center; color:#64748b; max-width:360px;">🔒 المحادثات محجوبة عن العامة ولا يراها إلا أطراف المحادثة والمدير.</div>`;
+        return;
+      }
+      const isDirect = (chat.chat_type || "group") === "direct";
+      titleEl.textContent = chat.name;
+      membersEl.textContent = isDirect
+        ? `محادثة مباشرة خاصة (زبون ↔ صاحب المهنة) • تدعم الكتابة والفوكال والفيديو والصور`
+        : `الأعضاء (${(chat.members || []).length}/10): ${(chat.members || []).join("، ")} • الكود: ${chat.access_code}`;
+      manageBtn.style.display = isDirect ? "none" : "inline-flex";
+      typeBadge.textContent = isDirect ? "💬 1 مع 1" : "👥 جماعية";
+      composer.style.display = "flex";
+      renderMessagesIntoBox(box, chat);
+    }
+
+    async function uploadMediaFile(targetChatId, fileOrBlob, ext) {
+      if (sbConnected) {
+        const path = `groups/${targetChatId}/${Date.now()}_${Math.random().toString(36).slice(2, 7)}.${ext}`;
+        const { error } = await sbClient.storage.from("alshamel-media").upload(path, fileOrBlob, { upsert: true });
+        if (!error) {
+          const { data } = sbClient.storage.from("alshamel-media").getPublicUrl(path);
+          return data.publicUrl;
+        }
+      }
+      return await new Promise((resolve) => {
+        if (fileOrBlob.size > 4 * 1024 * 1024 && ext === "mp4") {
+          resolve(URL.createObjectURL(fileOrBlob));
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = e => resolve(e.target.result);
+        reader.readAsDataURL(fileOrBlob);
+      });
+    }
+
+    async function sendChatMessageToTarget(targetChatId, msgType, textContent = "", mediaUrl = "") {
+      const chat = groupsCache.find(g => g.id === targetChatId);
+      if (!chat) return showToast("اختر محادثة أولاً");
+      const identity = getMySenderIdentity(chat);
+      const msgPayload = {
+        group_id: chat.id,
+        sender_name: identity.name,
+        sender_role: identity.role,
+        msg_type: msgType,
+        text_content: textContent,
+        media_url: mediaUrl
+      };
+      if (sbConnected) {
+        const { data, error } = await sbClient.from("group_messages").insert([msgPayload]).select().single();
+        if (error) return showToast("تعذر إرسال الرسالة: " + error.message);
+        if (!messagesByGroup[chat.id]) messagesByGroup[chat.id] = [];
+        if (!messagesByGroup[chat.id].some(m => m.id === data.id)) {
+          messagesByGroup[chat.id].push(data);
+        }
+      } else {
+        if (!messagesByGroup[chat.id]) messagesByGroup[chat.id] = [];
+        messagesByGroup[chat.id].push({ ...msgPayload, id: Date.now(), created_at: new Date().toISOString() });
+        saveLocalFallback();
+      }
+      if (activeGroupId === chat.id) renderChatMessages();
+      if (activeDirectChatId === chat.id) renderDirectModalMessages();
+    }
+
+    document.getElementById("directSendBtn").addEventListener("click", () => {
+      const inp = document.getElementById("directTextInput");
+      if (!inp.value.trim() || !activeDirectChatId) return;
+      const txt = inp.value.trim();
+      inp.value = "";
+      sendChatMessageToTarget(activeDirectChatId, "text", txt, "");
+    });
+    document.getElementById("directTextInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); document.getElementById("directSendBtn").click(); }
+    });
+    document.getElementById("directImageInput").addEventListener("change", async function () {
+      const file = this.files[0];
+      if (!file || !activeDirectChatId) return;
+      showToast("⏳ جاري رفع الصورة...");
+      const ext = (file.name.split(".").pop() || "png").toLowerCase();
+      const url = await uploadMediaFile(activeDirectChatId, file, ext);
+      await sendChatMessageToTarget(activeDirectChatId, "image", "", url);
+      this.value = "";
+    });
+    document.getElementById("directVideoInput").addEventListener("change", async function () {
+      const file = this.files[0];
+      if (!file || !activeDirectChatId) return;
+      showToast("⏳ جاري معالجة الفيديو...");
+      const ext = (file.name.split(".").pop() || "mp4").toLowerCase();
+      const url = await uploadMediaFile(activeDirectChatId, file, ext);
+      await sendChatMessageToTarget(activeDirectChatId, "video", "", url);
+      this.value = "";
+    });
+
+    document.getElementById("sendTextMsgBtn").addEventListener("click", () => {
+      const inp = document.getElementById("chatTextInput");
+      if (!inp.value.trim() || !activeGroupId) return;
+      const txt = inp.value.trim();
+      inp.value = "";
+      sendChatMessageToTarget(activeGroupId, "text", txt, "");
+    });
+    document.getElementById("chatTextInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); document.getElementById("sendTextMsgBtn").click(); }
+    });
+    document.getElementById("imageUploadInput").addEventListener("change", async function () {
+      const file = this.files[0];
+      if (!file || !activeGroupId) return;
+      showToast("⏳ جاري رفع الصورة...");
+      const ext = (file.name.split(".").pop() || "png").toLowerCase();
+      const url = await uploadMediaFile(activeGroupId, file, ext);
+      await sendChatMessageToTarget(activeGroupId, "image", "", url);
+      this.value = "";
+    });
+    document.getElementById("videoUploadInput").addEventListener("change", async function () {
+      const file = this.files[0];
+      if (!file || !activeGroupId) return;
+      showToast("⏳ جاري معالجة الفيديو...");
+      const ext = (file.name.split(".").pop() || "mp4").toLowerCase();
+      const url = await uploadMediaFile(activeGroupId, file, ext);
+      await sendChatMessageToTarget(activeGroupId, "video", "", url);
+      this.value = "";
+    });
+
+    async function handleVoiceToggle(btn, getTargetId) {
+      const targetId = getTargetId();
+      if (!targetId) return showToast("اختر محادثة أولاً");
+      if (!isRecording) {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          mediaRecorder = new MediaRecorder(stream);
+          audioChunks = [];
+          mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+          mediaRecorder.onstop = async () => {
+            const blob = new Blob(audioChunks, { type: "audio/webm" });
+            stream.getTracks().forEach(t => t.stop());
+            showToast("⏳ جاري إرسال الفوكال...");
+            const url = await uploadMediaFile(targetId, blob, "webm");
+            await sendChatMessageToTarget(targetId, "audio", "", url);
+          };
+          mediaRecorder.start();
+          isRecording = true;
+          activeRecordingBtn = btn;
+          btn.classList.add("recording");
+          showToast("🎙️ جاري تسجيل الصوت... اضغط مجدداً للإرسال");
+        } catch {
+          showToast("يرجى السماح بصلاحية الميكروفون لتسجيل الفوكال");
+        }
+      } else {
+        mediaRecorder.stop();
+        isRecording = false;
+        if (activeRecordingBtn) activeRecordingBtn.classList.remove("recording");
+        activeRecordingBtn = null;
+      }
+    }
+    document.getElementById("voiceRecordBtn").addEventListener("click", function () { handleVoiceToggle(this, () => activeGroupId); });
+    document.getElementById("directVoiceBtn").addEventListener("click", function () { handleVoiceToggle(this, () => activeDirectChatId); });
+
+    document.getElementById("openNewGroupModalBtn").addEventListener("click", () => {
+      document.getElementById("groupFormAlert").className = "alert-box alert-error";
+      openModal("newGroupModal");
+    });
+    document.getElementById("createGroupSubmitBtn").addEventListener("click", async () => {
+      const name = document.getElementById("newGroupName").value.trim();
+      const rawMembers = document.getElementById("newGroupMembers").value.trim();
+      const alertEl = document.getElementById("groupFormAlert");
+      const members = rawMembers.split(/[,،]/).map(s => s.trim()).filter(Boolean);
+      if (!name) { alertEl.textContent = "⚠️ يرجى إدخال اسم المجموعة."; alertEl.classList.add("show"); return; }
+      if (members.length < 2 || members.length > 10) {
+        alertEl.textContent = `⚠️ يجب أن يكون عدد الأعضاء من 2 إلى 10 أشخاص كحد أقصى (العدد الحالي: ${members.length}).`;
+        alertEl.classList.add("show");
+        return;
+      }
+      const newGrp = {
+        id: "grp-" + Date.now(),
+        name,
+        access_code: "SH-" + Math.floor(1000 + Math.random() * 9000),
+        chat_type: "group",
+        worker_id: null,
+        customer_token: "",
+        members
+      };
+      if (sbConnected) {
+        const { data, error } = await sbClient.from("groups").insert([newGrp]).select().single();
+        if (error) { alertEl.textContent = "❌ خطأ Supabase: " + error.message; alertEl.classList.add("show"); return; }
+        groupsCache.unshift(data);
+        await sbClient.from("group_messages").insert([{
+          group_id: data.id,
+          sender_name: "النظام",
+          sender_role: "system",
+          msg_type: "text",
+          text_content: `تم إنشاء المجموعة (${members.length} أعضاء). الكود الخاص بالعضوية: ${data.access_code}`
+        }]);
+      } else {
+        groupsCache.unshift({ ...newGrp, created_at: new Date().toISOString() });
+        messagesByGroup[newGrp.id] = [{
+          id: Date.now(),
+          group_id: newGrp.id,
+          sender_name: "النظام",
+          sender_role: "system",
+          msg_type: "text",
+          text_content: `تم إنشاء المجموعة (${members.length} أعضاء). كود الدخول: ${newGrp.access_code}`,
+          created_at: new Date().toISOString()
+        }];
+        saveLocalFallback();
+      }
+      unlockGroupLocally(newGrp.id, members[0]);
+      currentChatTab = "group";
+      switchChatTab("group");
+      activeGroupId = newGrp.id;
+      closeModal("newGroupModal");
+      document.getElementById("newGroupName").value = "";
+      document.getElementById("newGroupMembers").value = "";
+      refreshCounters();
+      renderGroupsSidebar();
+      await selectGroup(newGrp.id);
+      showToast(`تم إنشاء المجموعة • الكود: ${newGrp.access_code}`);
+    });
+
+    document.getElementById("manageMembersBtn").addEventListener("click", () => { renderMembersModal(); openModal("manageMembersModal"); });
+    function renderMembersModal() {
+      const grp = groupsCache.find(g => g.id === activeGroupId);
+      if (!grp) return;
+      document.getElementById("membersModalInfo").innerHTML = `المجموعة: <strong>${escapeHtml(grp.name)}</strong> • الكود: <strong dir="ltr">${escapeHtml(grp.access_code)}</strong> • الأعضاء: <strong>${grp.members.length} / 10</strong>`;
+      const list = document.getElementById("membersModalList");
+      list.innerHTML = "";
+      grp.members.forEach((m, idx) => {
+        const row = document.createElement("div");
+        row.style.cssText = "display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;";
+        row.innerHTML = `<span>👤 ${escapeHtml(m)}</span>` + (grp.members.length > 2 ? `<button class="btn btn-danger btn-sm" onclick="removeMemberAt(${idx})">إزالة</button>` : `<span style="font-size:0.74rem;color:#64748b;">حد أدنى (2)</span>`);
+        list.appendChild(row);
+      });
+    }
+    async function updateGroupMembersDB(grp) {
+      if (sbConnected) { await sbClient.from("groups").update({ members: grp.members }).eq("id", grp.id); }
+      else { saveLocalFallback(); }
+      renderMembersModal();
+      renderGroupsSidebar();
+      renderChatMessages();
+    }
+    document.getElementById("addMemberSubmitBtn").addEventListener("click", async () => {
+      const grp = groupsCache.find(g => g.id === activeGroupId);
+      const inp = document.getElementById("addMemberInput");
+      const name = inp.value.trim();
+      if (!grp || !name) return;
+      if (grp.members.length >= 10) return showToast("⚠️ الحد الأقصى للمجموعة هو 10 أشخاص فقط");
+      grp.members.push(name);
+      inp.value = "";
+      await updateGroupMembersDB(grp);
+      showToast("تمت إضافة العضو");
+    });
+    async function removeMemberAt(idx) {
+      const grp = groupsCache.find(g => g.id === activeGroupId);
+      if (!grp || grp.members.length <= 2) return showToast("لا يمكن أن تقل المجموعة عن شخصين");
+      grp.members.splice(idx, 1);
+      await updateGroupMembersDB(grp);
+    }
+
+    document.getElementById("joinByCodeBtn").addEventListener("click", () => openModal("joinCodeModal"));
+    document.getElementById("joinCodeSubmitBtn").addEventListener("click", async () => {
+      const code = document.getElementById("joinGroupCodeInput").value.trim().toUpperCase();
+      const myName = document.getElementById("joinMemberNameInput").value.trim() || "عضو";
+      const grp = groupsCache.find(g => (g.chat_type || "group") === "group" && (g.access_code || "").toUpperCase() === code);
+      if (!grp) return showToast("⚠️ كود المجموعة غير صحيح");
+      if (!grp.members.includes(myName)) {
+        if (grp.members.length >= 10) return showToast("⚠️ المجموعة مكتملة (10/10 أعضاء)");
+        grp.members.push(myName);
+        await updateGroupMembersDB(grp);
+      }
+      unlockGroupLocally(grp.id, myName);
+      switchChatTab("group");
+      activeGroupId = grp.id;
+      closeModal("joinCodeModal");
+      renderGroupsSidebar();
+      await selectGroup(grp.id);
+      showToast("تم الانضمام للمجموعة بنجاح");
+    });
+
+    document.getElementById("projectForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const title = document.getElementById("projTitle").value.trim();
+      const wilaya = document.getElementById("projWilaya").value;
+      const phone = document.getElementById("projPhone").value.trim();
+      const alertBox = document.getElementById("projectAlert");
+      if (!title || !wilaya) {
+        alertBox.textContent = "⚠️ يرجى إدخال عنوان الورشة والولاية.";
+        alertBox.className = "alert-box alert-error show";
+        return;
+      }
+      alertBox.className = "alert-box";
+      const payload = { title, wilaya, phone };
+      if (sbConnected) {
+        const { data, error } = await sbClient.from("projects").insert([payload]).select().single();
+        if (error) return showToast("خطأ Supabase: " + error.message);
+        projectsCache.unshift(data);
+      } else {
+        projectsCache.unshift({ ...payload, id: Date.now(), created_at: new Date().toISOString() });
+        saveLocalFallback();
+      }
+      refreshCounters();
+      this.reset();
+      renderProjects();
+      showToast("تم نشر طلب الورشة");
+    });
+
+    function renderProjects() {
+      const grid = document.getElementById("projectsGrid");
+      grid.innerHTML = "";
+      projectsCache.forEach(p => {
+        const card = document.createElement("div");
+        card.className = "worker-card";
+        card.innerHTML = `
+          <div>
+            <div class="badges-row" style="margin-bottom:8px;">
+              <span class="badge badge-wilaya">${escapeHtml(p.wilaya)}</span>
+              <span class="badge badge-prof">${formatTime(p.created_at)}</span>
+            </div>
+            <h3 style="font-size:0.98rem; font-weight:800;">${escapeHtml(p.title)}</h3>
+          </div>
+          <div class="worker-actions">
+            ${p.phone ? `<a href="tel:${escapeHtml(p.phone)}" class="btn btn-rose btn-sm">📞 اتصال (${escapeHtml(p.phone)})</a>` : ""}
+            <button class="btn btn-messenger btn-sm" onclick="startDirectChat('صاحب الورشة', '${escapeHtml(p.wilaya)}')">💬 تواصل مباشر</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function openDrawer() { document.getElementById("sideDrawer").classList.add("open"); document.getElementById("drawerOverlay").classList.add("open"); }
+    function closeDrawer() { document.getElementById("sideDrawer").classList.remove("open"); document.getElementById("drawerOverlay").classList.remove("open"); }
+    document.getElementById("openDrawerBtn").addEventListener("click", openDrawer);
+    document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
+    document.getElementById("drawerOverlay").addEventListener("click", closeDrawer);
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    function updateAdminModeUI() {
+      document.getElementById("adminModeState").textContent = isAdminMode ? "مفعّل 🟢" : "إيقاف";
+      document.getElementById("adminModeLabel").textContent = isAdminMode ? "🛡️ وضع المدير المباشر" : "🔓 تفعيل دخول المدير المباشر";
+      refreshCounters();
+      renderGroupsSidebar();
+    }
+    document.getElementById("toggleAdminModeBtn").addEventListener("click", () => {
+      isAdminMode = !isAdminMode;
+      localStorage.setItem("alshamel_admin_mode", isAdminMode ? "1" : "0");
+      updateAdminModeUI();
+      showToast(isAdminMode ? "تم تفعيل دخول المدير المباشر" : "تم الخروج من وضع المدير");
+    });
+
+    document.getElementById("adminWorkersBtn").addEventListener("click", () => { closeDrawer(); renderAdminWorkersTable(); openModal("adminWorkersModal"); });
+    function renderAdminWorkersTable() {
+      const tbody = document.getElementById("adminWorkersTbody");
+      tbody.innerHTML = "";
+      workersCache.forEach(w => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${escapeHtml(w.name || "بدون اسم")}</td>
+          <td>${escapeHtml(w.wilaya)}</td>
+          <td>${escapeHtml(w.profession)}</td>
+          <td>${escapeHtml(w.phone || "—")}</td>
+          <td dir="ltr">${escapeHtml(w.access_pin || "—")}</td>
+          <td><button class="btn btn-danger btn-sm" onclick="adminDeleteWorker(${w.id})">حذف</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+    async function adminDeleteWorker(id) {
+      if (sbConnected) {
+        const { error } = await sbClient.from("workers").delete().eq("id", id);
+        if (error) return showToast("خطأ حذف (تأكد من جلسة التحقق): " + error.message);
+      }
+      workersCache = workersCache.filter(w => w.id !== id);
+      if (!sbConnected) saveLocalFallback();
+      refreshCounters();
+      renderAdminWorkersTable();
+      showToast("تم حذف المسجّل");
+    }
+
+    document.getElementById("adminGroupsBtn").addEventListener("click", () => { closeDrawer(); renderAdminGroupsTable(); openModal("adminGroupsModal"); });
+    function renderAdminGroupsTable() {
+      const tbody = document.getElementById("adminGroupsTbody");
+      tbody.innerHTML = "";
+      groupsCache.forEach(g => {
+        const isDirect = (g.chat_type || "group") === "direct";
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${escapeHtml(g.name)}</td>
+          <td>${isDirect ? "💬 مباشرة (1-1)" : "👥 جماعية (2-10)"}</td>
+          <td dir="ltr">${escapeHtml(g.access_code)}</td>
+          <td>${isDirect ? "2" : `${(g.members || []).length} / 10`}</td>
+          <td style="display:flex;gap:6px;">
+            <button class="btn btn-chat btn-sm" onclick="adminEnterGroup('${escapeHtml(g.id)}')">دخول مباشر</button>
+            <button class="btn btn-danger btn-sm" onclick="adminDeleteGroup('${escapeHtml(g.id)}')">حذف</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+    async function adminEnterGroup(id) {
+      const g = groupsCache.find(x => x.id === id);
+      isAdminMode = true;
+      localStorage.setItem("alshamel_admin_mode", "1");
+      updateAdminModeUI();
+      closeModal("adminGroupsModal");
+      switchSection("chatSection");
+      switchChatTab((g && g.chat_type === "direct") ? "direct" : "group");
+      activeGroupId = id;
+      await selectGroup(id);
+    }
+    async function adminDeleteGroup(id) {
+      if (sbConnected) {
+        const { error } = await sbClient.from("groups").delete().eq("id", id);
+        if (error) return showToast("خطأ حذف (تأكد من جلسة التحقق): " + error.message);
+      }
+      groupsCache = groupsCache.filter(g => g.id !== id);
+      if (!sbConnected) saveLocalFallback();
+      refreshCounters();
+      renderAdminGroupsTable();
+      renderGroupsSidebar();
+      showToast("تم حذف المحادثة");
+    }
+
+    document.getElementById("adminProjectsBtn").addEventListener("click", () => {
+      closeDrawer();
+      const tbody = document.getElementById("adminProjectsTbody");
+      tbody.innerHTML = "";
+      projectsCache.forEach(p => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${escapeHtml(p.title)}</td>
+          <td>${escapeHtml(p.wilaya)}</td>
+          <td>${escapeHtml(p.phone || "—")}</td>
+          <td><button class="btn btn-danger btn-sm" onclick="adminDeleteProject(${p.id})">حذف</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+      openModal("adminProjectsModal");
+    });
+    async function adminDeleteProject(id) {
+      if (sbConnected) {
+        const { error } = await sbClient.from("projects").delete().eq("id", id);
+        if (error) return showToast("خطأ حذف (تأكد من جلسة التحقق): " + error.message);
+      }
+      projectsCache = projectsCache.filter(p => p.id !== id);
+      if (!sbConnected) saveLocalFallback();
+      refreshCounters();
+      renderProjects();
+      document.getElementById("adminProjectsBtn").click();
+      showToast("تم حذف الورشة");
+    }
+
+    const toggleAds = document.getElementById("toggleAdsAdmin");
+    const togglePay = document.getElementById("togglePayAdmin");
+    function applySettingsUI() {
+      toggleAds.checked = !!appSettings.ads_enabled;
+      togglePay.checked = !!appSettings.pay_enabled;
+      document.getElementById("publicAdsBanner").classList.toggle("enabled", !!appSettings.ads_enabled);
+      document.getElementById("publicPayBanner").classList.toggle("enabled", !!appSettings.pay_enabled);
+    }
+    async function saveAdminSettings() {
+      appSettings = { ads_enabled: toggleAds.checked, pay_enabled: togglePay.checked };
+      applySettingsUI();
+      if (sbConnected) {
+        const { error } = await sbClient.from("app_settings").upsert({
+          id: "global",
+          ads_enabled: appSettings.ads_enabled,
+          pay_enabled: appSettings.pay_enabled,
+          updated_at: new Date().toISOString()
+        });
+        if (error) return showToast("تنبيه: إعدادات المدير تتطلب جلسة تحقق: " + error.message);
+      } else {
+        saveLocalFallback();
+      }
+      showToast("تم تحديث إعدادات المدير");
+    }
+    toggleAds.addEventListener("change", saveAdminSettings);
+    togglePay.addEventListener("change", saveAdminSettings);
+
+    document.getElementById("adminSupabaseBtn").addEventListener("click", () => {
+      closeDrawer();
+      const { url, key } = getSupabaseCreds();
+      document.getElementById("sbUrlInput").value = url;
+      document.getElementById("sbKeyInput").value = key;
+      document.getElementById("sqlPreviewBox").textContent = SQL_SETUP_SCRIPT;
+      updateSupabaseStatusUI();
+      openModal("supabaseModal");
+    });
+    document.getElementById("saveSupabaseBtn").addEventListener("click", async () => {
+      const url = document.getElementById("sbUrlInput").value.trim();
+      const key = document.getElementById("sbKeyInput").value.trim();
+      localStorage.setItem("alshamel_sb_url", url);
+      localStorage.setItem("alshamel_sb_key", key);
+      await connectAndSyncSupabase();
+      showToast(sbConnected ? "✅ تم الاتصال المباشر بـ Supabase" : "تحقق من المفاتيح أو كود SQL");
+    });
+    document.getElementById("seedSupabaseBtn").addEventListener("click", async () => {
+      if (!sbConnected) return showToast("⚠️ اربط Supabase أولاً");
+      const { error } = await sbClient.from("workers").insert(SEED_WORKERS);
+      if (error) return showToast("خطأ: " + error.message);
+      await fetchWorkersAll();
+      showToast("✅ تم رفع 22 سجل تجريبي إلى Supabase");
+    });
+    document.getElementById("copySqlSchemaBtn").addEventListener("click", () => {
+      navigator.clipboard.writeText(SQL_SETUP_SCRIPT).then(() => showToast("تم نسخ كود SQL الكامل"));
+    });
+
+    initSelects();
+    updateAdminModeUI();
+    connectAndSyncSupabase();
+  </script>
+</body>
+</html>
